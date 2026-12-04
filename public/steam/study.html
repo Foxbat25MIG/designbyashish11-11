@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steam Redesign UI Study: Measured UX Audit | Ashish Kumar</title>
+<meta name="description" content="A measured UI study of the Steam redesign prototype: button heights, empty space, image resolution, corners and dead buttons, turned into nine design rules.">
+<meta name="author" content="Ashish Kumar">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ui.css?v=3775bfdc">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text-2);font:var(--fs-body)/1.5 var(--font);position:relative;overflow-x:hidden}
+.amb{position:fixed;inset:-120px;background:url(https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/library_hero.jpg) center/cover;filter:blur(90px) saturate(170%);opacity:.4;z-index:0}
+.amb::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,9,12,.3),rgba(7,9,12,.88))}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:var(--s7) var(--s5) 96px}
+h1{margin:var(--s2) 0 var(--s3);font-size:var(--fs-display);font-weight:300;color:var(--text);line-height:1.1}
+h2.sec{margin:0;font-size:28px;font-weight:300;color:var(--text)}
+h3{margin:0;font-size:var(--fs-title);font-weight:600;color:var(--text)}
+p{margin:0}
+.lede{max-width:700px;color:var(--text-3)}
+section.block{margin-top:var(--s7);display:flex;flex-direction:column;gap:var(--s5)}
+.head{display:flex;flex-direction:column;gap:var(--s2)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4)}
+@media(max-width:900px){.nums{grid-template-columns:1fr 1fr}.why{grid-template-columns:1fr!important}}
+.num{display:flex;flex-direction:column;gap:var(--s2)}
+.num .v{display:flex;align-items:baseline;gap:var(--s3);font-size:44px;font-weight:300;color:var(--text);line-height:1;font-variant-numeric:tabular-nums}
+.num .v s{font-size:24px;color:var(--text-3);text-decoration-thickness:1px}
+.num .v small{font-size:20px;color:var(--grey)}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5)}
+.why div{display:flex;flex-direction:column;gap:var(--s1)}
+.why b{color:var(--text);font-weight:600;font-size:14px}
+.why span{font-size:14px}
+.pair{display:flex;flex-direction:column;gap:var(--s3)}
+.tag{display:inline-flex;align-self:flex-start;height:22px;align-items:center;padding:0 8px;border-radius:6px;font:500 11px var(--mono);letter-spacing:.06em}
+.tag.b{background:rgba(227,94,28,.16);color:#F29A6E}.tag.a{background:rgba(89,191,64,.16);color:#8FDB78}
+.before img{display:block;max-width:100%;height:auto;border-radius:var(--r-xl);opacity:.95}
+iframe{display:block;width:100%;border:0;background:transparent;color-scheme:dark}
+ul.rules{margin:0;padding:0;list-style:none;counter-reset:r;display:flex;flex-direction:column}
+ul.rules li{display:grid;grid-template-columns:48px 1fr;gap:var(--s4);padding:var(--s4) 0;border-top:1px solid rgba(255,255,255,.07)}
+ul.rules li::before{counter-increment:r;content:counter(r,decimal-leading-zero);font:500 13px var(--mono);color:var(--blue);padding-top:2px}
+ul.rules b{display:block;color:var(--text);font-weight:600}
+code{font:400 12px var(--mono);color:#9FD6F8}
+.links{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s5)}
+.links a{text-decoration:none}
+</style>
+</head>
+<body>
+<div class="amb" aria-hidden="true"></div>
+<div class="wrap">
+<span class="lbl">Steam redesign · UI study</span>
+<h1>What wasn't working, and the rules that fixed it</h1>
+<p class="lede">After building Library, Store and Community, I measured every screen at 1440 × 900 instead of judging by eye. A small script checked four things on each one: whether buttons in a row share a height, whether tiles have space with nothing in it, whether each image has twice the pixels it is shown at, and whether every image is rounded. Each problem below became a rule in the toolkit, so it cannot come back on the next screen.</p>
+<div class="links"><a class="ghost md" href="prototype.html">Open the prototype</a><a class="ghost md" href="toolkit.html">Open the UI toolkit</a></div>
+
+<section class="block" aria-labelledby="sum"><div class="head"><span class="lbl">Results</span><h2 class="sec" id="sum">Before and after, measured</h2></div>
+<div class="nums">
+<div class="tile num"><span class="lbl">Button rows mixing heights</span><span class="v"><s>7</s>0</span><span class="note" style="font-size:13px;color:var(--text-3)">Play 44 next to a 30 ghost, Join 30 next to a 36 icon</span></div>
+<div class="tile num"><span class="lbl">Tiles with empty space</span><span class="v"><s>8</s>0</span><span class="note" style="font-size:13px;color:var(--text-3)">Up to 155 px of nothing in a 340 px tile</span></div>
+<div class="tile num"><span class="lbl">Images below 2× resolution</span><span class="v"><s>23</s>0</span><span class="note" style="font-size:13px;color:var(--text-3)">175 px files shown at up to 562 px</span></div>
+<div class="tile num"><span class="lbl">Images with square corners</span><span class="v"><s>18</s>0</span><span class="note" style="font-size:13px;color:var(--text-3)">Every image now follows the corner scale</span></div>
+<div class="tile num"><span class="lbl">Action columns with ragged edges</span><span class="v"><s>4</s>0</span><span class="note" style="font-size:13px;color:var(--text-3)">Join, Spectate and Invite started at different points</span></div>
+<div class="tile num"><span class="lbl">Colours used in charts</span><span class="v"><s>8</s>1</span><span class="note" style="font-size:13px;color:var(--text-3)">One hue, Steam blue, in five steps</span></div>
+<div class="tile num"><span class="lbl">Stats you can point at</span><span class="v"><s>0</s>10</span><span class="note" style="font-size:13px;color:var(--text-3)">Tooltips on every bar, segment and point, plus a time range</span></div>
+</div></section>
+
+<section class="block" aria-labelledby="f1"><div class="head"><span class="lbl">Finding 01</span><h2 class="sec" id="f1">Buttons next to each other had different heights</h2><p class="lede">The toolkit had three heights (44, 36, 30) but no rule for mixing them, so a 36 px Watch sat next to a 30 px Message, and a 36 px Install next to a 30 px Show another. Their tops and text baselines didn't line up, which reads as a mistake.</p></div>
+<div class="tile why"><div><b>Rule</b><span>A secondary button takes the height of the primary next to it. Ghost buttons now come in 30, 36 and 44.</span></div><div><b>Why</b><span>Apple's guidelines group controls in a toolbar or row at one size, so the row reads as one set of choices.</span></div><div><b>In code</b><span><code>.ghost.md</code> <code>.ghost.lg</code> <code>.act</code></span></div></div>
+<div class="pair before"><span class="tag b">BEFORE</span><img src="study/before-broadcast.png" alt="Before: the Watch button is taller than Message Typhoon_SSN" width="641" height="300" style="width:560px"></div>
+<div class="pair"><span class="tag a">AFTER · LIVE</span><iframe title="After: broadcast tile, live" data-src="prototype.html?v=4960ee5e&amp;only=live&amp;w=560#community" height="300"></iframe></div>
+<div class="pair before"><span class="tag b">BEFORE</span><img src="study/before-backlog.png" alt="Before: Install is taller than Show another, and there is a gap above the buttons" width="779" height="282" style="width:690px"></div>
+<div class="pair"><span class="tag a">AFTER · LIVE</span><iframe title="After: backlog tile, live" data-src="prototype.html?v=4960ee5e&amp;only=bk&amp;w=690#library" height="280"></iframe></div>
+</section>
+
+<section class="block" aria-labelledby="f2"><div class="head"><span class="lbl">Finding 02</span><h2 class="sec" id="f2">Tiles stretched with nothing in them</h2><p class="lede">Tiles in a row grow to match the tallest one. When a tile's content was shorter, the gap collected at the bottom or above the buttons. Completion had 155 px empty out of 340, Store categories 79 px, and the Blood and Wine card had a large hole between its price and its buttons.</p></div>
+<div class="tile why"><div><b>Rule</b><span>Fill a tile with content, not space. Add information the player needs, such as session facts or the next reward, or let the visual (art, chart) take the extra room. Never push buttons down with an empty gap.</span></div><div><b>Why</b><span>Empty space inside a container looks like something failed to load. Space between containers is what separates them.</span></div><div><b>Checked by</b><span>The audit measures the gap at the bottom of every tile and between every pair of items in a column. Anything over 24 px is flagged.</span></div></div>
+<div class="pair before"><span class="tag b">BEFORE</span><img src="study/before-store-hero.png" alt="Before: Blood and Wine card with a cropped, blurry cover and empty space above the buttons" width="1038" height="376" style="width:860px"></div>
+<div class="pair"><span class="tag a">AFTER · LIVE</span><iframe title="After: Blood and Wine card, live" data-src="prototype.html?v=4960ee5e&amp;only=ft&amp;w=860#store" height="380"></iframe></div>
+<div class="pair before"><span class="tag b">BEFORE</span><img src="study/before-categories.png" alt="Before: categories tile with empty space at the bottom" width="511" height="356" style="width:460px"></div>
+<div class="pair"><span class="tag a">AFTER · LIVE · POINT AT A BAR</span><iframe title="After: categories tile, live" data-src="prototype.html?v=4960ee5e&amp;only=cat&amp;w=460#store" height="420"></iframe></div>
+</section>
+
+<section class="block" aria-labelledby="f3"><div class="head"><span class="lbl">Finding 03</span><h2 class="sec" id="f3">Blurry, badly cropped images</h2><p class="lede">Every game image in the project was about 175 × 162 px, reused for square thumbs, tall covers and wide banners. On a Retina screen an image needs twice the pixels it is shown at, so the Dota broadcast (562 px wide) was running at less than a third of that. The Store also broke for anyone with the old stylesheet cached.</p></div>
+<div class="tile why"><div><b>Rule</b><span>Use the art made for the shape of the slot: Steam's 600 × 900 cover for portrait slots and its 1920 × 620 hero banner for wide ones. Store cards now use the cover shape (2:3) instead of cropping to a square.</span></div><div><b>Why</b><span>Cover art is composed for its frame. Cropping a wide image into a tall slot cuts off the title and the subject.</span></div><div><b>Also</b><span>Stylesheets now load with a version number (<code>ui.css?v=…</code>), so a browser can't mix new pages with old styles.</span></div></div>
+<div class="pair before"><span class="tag b">BEFORE</span><img src="study/before-store-cards.png" alt="Before: store cards with small square images, names wrapping beside them, unstyled filter buttons" width="1038" height="372" style="width:1038px"></div>
+<div class="pair"><span class="tag a">AFTER · LIVE</span><iframe title="After: store picks, live" data-src="prototype.html?v=4960ee5e&amp;only=rec#store" height="520"></iframe></div>
+</section>
+
+<section class="block" aria-labelledby="f4"><div class="head"><span class="lbl">Finding 04</span><h2 class="sec" id="f4">Corners didn't follow one rule</h2><p class="lede">Some images were rounded, some were square, and the radii were picked one by one (8, 9, 10, 14). Nested shapes didn't relate to their container.</p></div>
+<div class="tile why"><div><b>Rule</b><span>Concentric corners: an inner radius equals the outer radius minus the gap between them. Standalone images use a fixed step by size: thumbs 10, covers 14, art that fills a tile 20.</span></div><div><b>Why</b><span>This is how Apple's current design language builds nested shapes. Corners that share a centre make the layers feel like one object.</span></div><div><b>In code</b><span><code>--r-thumb</code> <code>--r-cover</code> <code>.thumb</code> <code>.cover</code></span></div></div>
+</section>
+
+<section class="block" aria-labelledby="f5"><div class="head"><span class="lbl">Finding 05</span><h2 class="sec" id="f5">Stats could only be looked at</h2><p class="lede">The stats showed one fixed period and nothing answered the cursor. People ask follow-up questions: which day was that, which game, compared with when?</p></div>
+<div class="tile why"><div><b>Rule</b><span>Every number can tell you more. Bars, ring segments, heatmap cells and market points show a tooltip on hover and on keyboard focus, and the rest of the chart dims. A Week / Month / Year / All time switch redraws every stat, with bars gliding to their new size.</span></div><div><b>Why</b><span>Details on demand keep each tile calm at a glance and deep when you point at it.</span></div><div><b>In code</b><span><code>data-tip</code> <code>.hlg</code> <code>.hl</code> <code>data-m</code></span></div></div>
+<div class="pair"><span class="tag a">AFTER · LIVE · POINT AT A BAR</span><iframe title="After: When you played chart, live" data-src="prototype.html?v=4960ee5e&amp;only=when#library" height="320"></iframe></div>
+</section>
+
+<section class="block" aria-labelledby="f6"><div class="head"><span class="lbl">Finding 06</span><h2 class="sec" id="f6">Action columns had ragged edges</h2><p class="lede">In lists of friends and mods, each button was as wide as its label, so Join, Spectate and Invite started at different points and the column wobbled.</p></div>
+<div class="tile why"><div><b>Rule</b><span>Buttons stacked in a list get a fixed minimum width of 104 px, so they share both edges.</span></div><div><b>Why</b><span>A column of actions should scan like a column. Equal widths also stop the row from jumping when a label changes, such as Join to Joining.</span></div><div><b>In code</b><span><code>.fixw</code></span></div></div>
+<div class="pair"><span class="tag a">AFTER · LIVE</span><iframe title="After: friends online, live" data-src="prototype.html?v=4960ee5e&amp;only=on&amp;w=700#community" height="320"></iframe></div>
+</section>
+
+<section class="block" aria-labelledby="f7"><div class="head"><span class="lbl">Finding 07</span><h2 class="sec" id="f7">The charts didn't look like one family</h2><p class="lede">Genres used five colours, store categories seven, completion four. Each chart was fine alone, but together they fought, and they clashed with the game-tinted glass. Reference dashboards that feel calm carry all their data in one hue on neutral cards.</p></div>
+<div class="tile why"><div><b>Rule</b><span>One hue for data: five steps of Steam blue, from empty to peak. Green and orange only mark change. The game-art glow behind the tiles is now softer, so it sets the mood without competing.</span></div><div><b>Patterns</b><span>Segmented pill meters for progress, XP, completion and points. Heatmaps with day labels, a month axis, a less/more legend and a footer of key numbers. The same header on every tile.</span></div><div><b>In code</b><span><code>--d0 … --d4</code> <code>.meter</code> <code>.legend</code> <code>.foot</code> <code>.th</code></span></div></div>
+<div class="pair"><span class="tag a">AFTER · LIVE · POINT AT A DAY</span><iframe title="After: year heatmap, live" data-src="prototype.html?v=4960ee5e&amp;only=act#library" height="330"></iframe></div>
+<div class="pair"><span class="tag a">AFTER · LIVE</span><iframe title="After: Steam level, live" data-src="prototype.html?v=4960ee5e&amp;only=lvl&amp;w=460#library" height="320"></iframe></div>
+</section>
+
+<section class="block" aria-labelledby="rules"><div class="head"><span class="lbl">Toolkit</span><h2 class="sec" id="rules">Rules added</h2></div>
+<div class="tile"><ul class="rules">
+<li><span><b>One height per row</b>Secondary buttons match the primary next to them: 44, 36 or 30.</span></li>
+<li><span><b>Content, not space</b>No gap over 24 px inside a tile. Add real information, or let art or charts take the room.</span></li>
+<li><span><b>2× images, made for the slot</b>Covers for portrait slots, hero banners for wide ones.</span></li>
+<li><span><b>Concentric corners</b>Inner radius equals outer radius minus the gap. Thumbs 10, covers 14, tiles 20.</span></li>
+<li><span><b>Every number can tell you more</b>Tooltips on hover and focus, and a time range for stats.</span></li>
+<li><span><b>Columns share edges</b>Listed actions have a 104 px minimum width.</span></li>
+<li><span><b>Versioned styles</b>Shared CSS and JS load with a version number.</span></li>
+<li><span><b>One hue for data</b>Charts use five steps of Steam blue; green and orange only for change.</span></li>
+<li><span><b>Same tile header</b>Label left, one action or readout right, thin line under, 30 high.</span></li>
+</ul></div></section>
+</div>
+<script src="icons.js?v=3775bfdc"></script>
+<script src="ui.js?v=3775bfdc"></script>
+<script>
+// load each live tile when it comes near the screen, then size the frame to its content
+const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const f = e.target; io.unobserve(f); f.src = f.dataset.src;
+  f.addEventListener('load', () => { const d = f.contentDocument; if (!d) return; const fit = () => { const a = d.getElementById('app'); if (a) f.style.height = Math.ceil(a.getBoundingClientRect().height) + 'px'; }; fit(); new ResizeObserver(fit).observe(d.body); setTimeout(fit, 600); }); }), { rootMargin: '400px' });
+document.querySelectorAll('iframe[data-src]').forEach(f => io.observe(f));
+</script>
+</body>
+</html>
