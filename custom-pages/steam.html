@@ -81,7 +81,7 @@ a{color:inherit;text-decoration:none}img,video,iframe{display:block;max-width:10
 .doc .go{position:absolute;right:24px;top:24px;font:500 10px 'JetBrains Mono',monospace;letter-spacing:.1em;color:#9FD6F8}
 @media (max-width:800px){.docs .row{grid-template-columns:1fr}}
 .sc .still{display:none}
-@media (max-width:760px){.sc{aspect-ratio:auto;perspective:none}.sc .bg,.sc .win{display:none}.sc .still{display:block;width:100%;height:auto}.sc{background:transparent;border-radius:0;overflow:visible}.sc .still{border-radius:6px}.sc .cap{position:static;padding:10px 2px 0;color:var(--muted);text-shadow:none}}
+@media (max-width:1180px),(hover:none) and (pointer:coarse){.sc{aspect-ratio:auto;perspective:none}.sc .bg,.sc .win{display:none}.sc .still{display:block;width:100%;height:auto}.sc{background:transparent;border-radius:0;overflow:visible}.sc .still{border-radius:6px}.sc .cap{position:static;padding:10px 2px 0;color:var(--muted);text-shadow:none}}
 @media (max-width:760px){.demo-bar .pills{flex-wrap:wrap;row-gap:8px;left:0}.demo-bar,.demo-bar .hint{min-width:0}}
 .drawer{position:fixed;inset:0;z-index:100}
 .drawer[hidden]{display:none}
@@ -298,7 +298,7 @@ html.dr-lock,html.dr-lock body{overflow:hidden}
   };
   const all = [...document.querySelectorAll('.sc .win')];
   all.forEach(fit); addEventListener('resize', () => all.forEach(fit));
-  const phone = matchMedia('(max-width:760px)');
+  const phone = matchMedia('(max-width:1180px),(hover:none) and (pointer:coarse)');
   const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting || phone.matches) return; io.unobserve(e.target);
     e.target.querySelectorAll('.win').forEach(w => { const f = w.querySelector('iframe'); f.addEventListener('load', () => { if (w.hasAttribute('data-auto')) measure(w); else setTimeout(() => w.classList.add('ready'), 900); }); f.src = w.dataset.src; }); }), { rootMargin: '500px' });
   document.querySelectorAll('.sc').forEach(s => io.observe(s));
