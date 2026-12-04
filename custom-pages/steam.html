@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steam Redesign: UX/UI Case Study | Ashish Kumar</title>
+<meta name="description" content="Steam redesign UX/UI case study by Ashish Kumar: an interactive prototype of the Steam desktop client with a faster game library, store, community and player stats.">
+<meta name="author" content="Ashish Kumar">
+<meta name="keywords" content="Steam redesign, Steam UI redesign, Steam UX case study, game launcher UI, gaming dashboard design, game library UI, design system, UI toolkit, data visualization, interactive prototype, UX research, product design portfolio">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://designbyashish.com/steam/">
+<meta name="theme-color" content="#07090C">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Design by Ashish">
+<meta property="og:title" content="Steam Redesign: UX/UI Case Study">
+<meta property="og:description" content="A live, clickable redesign of the Steam desktop client: one-click resume, a smarter game library, store, community market and player stats.">
+<meta property="og:url" content="https://designbyashish.com/steam/">
+<meta property="og:image" content="https://designbyashish.com/steam/art/cover.jpg">
+<meta property="og:image:alt" content="Steam redesign, Library screen of the desktop client concept">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Steam Redesign: UX/UI Case Study">
+<meta name="twitter:description" content="A live, clickable redesign of the Steam desktop client by Ashish Kumar.">
+<meta name="twitter:image" content="https://designbyashish.com/steam/art/cover.jpg">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"CreativeWork","name":"Steam Redesign: UX/UI Case Study","headline":"Steam desktop client redesign, a UX/UI case study","description":"Steam redesign UX/UI case study by Ashish Kumar: an interactive prototype of the Steam desktop client with a faster game library, store, community and player stats.","url":"https://designbyashish.com/steam/","image":"https://designbyashish.com/steam/art/cover.jpg","dateCreated":"2026","inLanguage":"en","author":{"@type":"Person","name":"Ashish Kumar","url":"https://designbyashish.com/","sameAs":["https://www.behance.net/ashiishkumar","https://www.linkedin.com/in/oneashiish/","https://www.instagram.com/oneashiish/"]},"keywords":"Steam redesign, Steam UI redesign, UX case study, UI design, game launcher design, gaming dashboard, game library UI, design system, data visualization, interactive prototype, product design portfolio","about":[{"@type":"SoftwareApplication","name":"Steam","applicationCategory":"GameApplication","operatingSystem":"Windows, macOS, Linux"}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://designbyashish.com/"},{"@type":"ListItem","position":2,"name":"Works","item":"https://designbyashish.com/#works"},{"@type":"ListItem","position":3,"name":"Steam redesign","item":"https://designbyashish.com/steam/"}]}]</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+/* Layout and type follow designbyashish.com project pages (same tokens, grid and spacing) */
+:root{--bg:#000;--bg2:#0b0b0b;--fg:#ececec;--muted:#8c8c8c;--line:#2a2a2a;--pill:#101010;--pad:clamp(16px,3.4vw,48px);--font:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Space Mono",ui-monospace,monospace}
+:root[data-theme=light]{--bg:#f2f1ee;--bg2:#e8e7e3;--fg:#0c0c0c;--muted:#6b6b6b;--line:#cfcdc8;--pill:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{background:var(--bg2);color:var(--fg);font-family:var(--font);line-height:1.35;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:transparent;color:#1522ff}
+a{color:inherit;text-decoration:none}img,video,iframe{display:block;max-width:100%}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.topbar{position:relative;display:grid;grid-template-columns:1fr auto;align-items:start;padding:var(--pad);font-size:12px;letter-spacing:.01em}
+.crumbs{display:flex;gap:10px}.crumbs span{opacity:.5}.crumbs a:hover{opacity:.6}
+.topright{justify-self:end;display:flex;gap:16px;align-items:center}.clock{font-variant-numeric:tabular-nums;color:var(--muted)}.theme{font-size:14px;opacity:.7}.theme:hover{opacity:1}
+.media{position:relative;overflow:hidden;background:linear-gradient(135deg,#161616,#0a0a0a)}:root[data-theme=light] .media{background:linear-gradient(135deg,#dcdad5,#cfcdc8)}
+.media>img,.media>video{width:100%;height:100%;object-fit:cover}
+.p-head{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--pad);padding:clamp(60px,10vw,150px) var(--pad) clamp(60px,8vw,110px);align-items:start}
+.p-title h1{font-weight:400;font-size:clamp(28px,3.3vw,46px);letter-spacing:-.02em}
+.p-over{font-size:12px}.p-over>*{max-width:34em}.p-over small{display:block;font-size:10px;letter-spacing:.04em;margin-bottom:6px;text-transform:uppercase}
+.p-top{padding:0 var(--pad)}.p-top .media{aspect-ratio:16/9;background:#2a2633}
+.p-top picture,.p-top img{display:block;width:100%;height:100%;object-fit:cover}
+.about{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--pad);padding:clamp(80px,12vw,180px) var(--pad);align-items:start}
+.about h2,.sec h2{font-weight:400;font-size:clamp(26px,3vw,44px);letter-spacing:-.02em}
+.about .body{font-size:12px;max-width:34em}.about .body p{margin-bottom:1em}.about strong{font-weight:700}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--pad);padding:0 var(--pad) clamp(40px,5vw,72px);font-size:12px}
+.facts small{display:block;color:var(--muted);font-size:10px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+
+
+/* ---------- cover and screens: crisp crops of the live prototype over the game's own key art ---------- */
+.p-top .media.sc{aspect-ratio:16/9}
+.sc{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#0b1118;isolation:isolate;perspective:2200px;perspective-origin:50% 40%}
+.sc .bg{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(34px) saturate(115%) brightness(.78);transform:scale(1.05);z-index:-2}
+.sc::after{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 90% at 20% 0%,rgba(255,255,255,.10),transparent 55%),linear-gradient(180deg,rgba(7,9,12,0) 40%,rgba(7,9,12,.45) 100%)}
+.sc .win{position:absolute;overflow:hidden;border-radius:14px;transform-style:flat;backface-visibility:hidden;background:#07090C;box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.10);opacity:0;transition:opacity .6s ease}
+.sc .win.ready{opacity:1}
+.sc .win.float{background:transparent;box-shadow:0 26px 60px rgba(0,0,0,.5);border-radius:20px}
+.sc .stage{position:absolute;left:0;top:0;transform-origin:0 0}
+.sc iframe{display:block;width:100%;height:100%;border:0;pointer-events:none;background:transparent}
+.sc .cap{position:absolute;left:24px;bottom:20px;display:flex;gap:12px;align-items:center;font:500 10px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.85);text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.sc .cap b{color:#9FD6F8;font-weight:500}
+.shots{padding:clamp(80px,10vw,140px) var(--pad) 0;display:grid;gap:var(--pad)}
+.shots h2{font-weight:400;font-size:clamp(26px,3vw,44px);letter-spacing:-.02em}
+
+/* ---------- toolkit and study: cards, and a side window that slides in from the right ---------- */
+.docs{padding:clamp(80px,10vw,140px) var(--pad) 0;display:grid;gap:var(--pad)}
+.docs h2{font-weight:400;font-size:clamp(26px,3vw,44px);letter-spacing:-.02em}
+.docs .row{display:grid;grid-template-columns:1fr 1fr;gap:var(--pad)}
+.doc{position:relative;display:flex;flex-direction:column;gap:14px;padding:28px;border-radius:4px;background:#0d1117;color:#F2F5F7;text-align:left;overflow:hidden;min-height:280px;transition:transform .25s cubic-bezier(.2,.9,.25,1),box-shadow .25s}
+.doc:hover{transform:translateY(-3px);box-shadow:0 20px 50px rgba(0,0,0,.35),0 0 0 1px rgba(102,192,244,.4)}
+.doc small{font:500 10px 'JetBrains Mono',monospace;letter-spacing:.1em;color:#9FD6F8;text-transform:uppercase}
+.doc h3{margin:0;font-weight:400;font-size:28px;letter-spacing:-.01em}
+.doc p{margin:0;font-size:13px;line-height:1.5;color:#A3AFBA;max-width:34em}
+.doc .nums{display:flex;gap:28px;margin-top:auto}
+.doc .nums b{display:block;font-weight:300;font-size:30px;color:#F2F5F7}
+.doc .nums span{font:500 10px 'JetBrains Mono',monospace;letter-spacing:.08em;color:#7E8B97;text-transform:uppercase}
+.doc .go{position:absolute;right:24px;top:24px;font:500 10px 'JetBrains Mono',monospace;letter-spacing:.1em;color:#9FD6F8}
+@media (max-width:800px){.docs .row{grid-template-columns:1fr}}
+@media (max-width:760px){.demo-bar .pills{flex-wrap:wrap;row-gap:8px;left:0}.demo-bar,.demo-bar .hint{min-width:0}}
+.drawer{position:fixed;inset:0;z-index:100}
+.drawer[hidden]{display:none}
+.dr-scrim{position:absolute;inset:0;background:rgba(5,7,10,.55);opacity:0;transition:opacity .4s ease}
+.dr-panel{position:absolute;top:0;right:0;bottom:0;width:min(1180px,94vw);display:flex;flex-direction:column;background:#07090C;box-shadow:-30px 0 80px rgba(0,0,0,.45);transform:translateX(102%);transition:transform .6s cubic-bezier(.2,.9,.25,1)}
+.drawer.on .dr-scrim{opacity:1}.drawer.on .dr-panel{transform:none}
+.dr-head{display:flex;align-items:center;gap:16px;padding:14px 18px 14px 24px;border-bottom:1px solid rgba(255,255,255,.08);color:#F2F5F7}
+.dr-head small{font:500 10px 'JetBrains Mono',monospace;letter-spacing:.1em;color:#9FD6F8;text-transform:uppercase}
+.dr-head h2{margin:0;font-weight:400;font-size:18px}
+.dr-head .sp{flex:1}
+.dr-head a,.dr-head button{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:8px;background:rgba(255,255,255,.07);color:#DCE3E9;font-size:12px}
+.dr-head a:hover,.dr-head button:hover{background:rgba(255,255,255,.14);color:#fff}
+.dr-body{position:relative;flex:1}
+.dr-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#07090C}
+.dr-load{position:absolute;inset:0;display:grid;place-items:center;font:500 10px 'JetBrains Mono',monospace;letter-spacing:.1em;color:#7E8B97}
+html.dr-lock,html.dr-lock body{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.dr-panel,.dr-scrim{transition:none}}
+/* the live dashboard, in the place of the three videos */
+.demo{padding:0 var(--pad);display:grid;justify-items:center;gap:16px}
+.demo-bar{width:min(100%,1120px);display:flex;justify-content:space-between;align-items:center;font-size:12px;gap:16px;flex-wrap:wrap}
+.demo-bar .hint{color:var(--muted)}
+.pill{display:inline-block;padding:.5em 1em;border:1px solid var(--line);border-radius:6px;font-size:12px;transition:background .2s,color .2s;background:var(--pill)}
+.pill:hover,.pill.on{background:var(--fg);color:var(--bg)}
+.pills{display:flex;gap:8px}
+.frame{width:min(100%,1120px);aspect-ratio:1440/900;position:relative;border-radius:clamp(12px,1.6vw,24px);overflow:hidden;background:#e4e2ec}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.frame .load{position:absolute;inset:0;display:grid;place-items:center;font:12px var(--mono);color:#6b6880;transition:opacity .6s}
+.frame.ready .load{opacity:0;pointer-events:none}
+.tour{width:min(100%,1120px);display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tour button{border:1px solid var(--line);border-radius:6px;padding:10px 12px;text-align:left;font-size:12px;background:var(--pill);transition:background .2s,color .2s}
+.tour button:hover{background:var(--fg);color:var(--bg)}.tour b{display:block;font-weight:500;margin-bottom:2px}.tour span{color:var(--muted);font-size:11px}
+.tour button:hover span{color:inherit;opacity:.7}
+/* after the dashboard */
+.sec{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--pad);padding:clamp(80px,12vw,180px) var(--pad) 0;align-items:start}
+.sec .body{font-size:12px;max-width:34em}.sec .body p{margin-bottom:1em}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--pad);padding:clamp(32px,4vw,56px) var(--pad) 0}
+.card{border-top:1px solid var(--line);padding-top:16px;font-size:12px}
+.card small{display:block;color:var(--muted);font:10px var(--mono);margin-bottom:10px}
+.card h3{font-weight:400;font-size:clamp(18px,1.6vw,24px);letter-spacing:-.01em;margin-bottom:8px}
+.card p{color:var(--muted);line-height:1.4}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--pad);padding:clamp(32px,4vw,56px) var(--pad) 0;font-size:12px}
+.steps div{border-top:1px solid var(--fg);padding-top:14px}.steps b{display:block;font:400 clamp(22px,2.2vw,32px) var(--font);margin-bottom:10px}
+.steps p{color:var(--muted)}
+.sw{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:clamp(32px,4vw,56px) var(--pad) 0;font:11px var(--mono)}
+.sw div{aspect-ratio:1;border-radius:6px;padding:10px;display:flex;align-items:flex-end;color:#1c1a24}
+.sw div.d{color:#f2f0f8}
+.note{padding:clamp(40px,6vw,80px) var(--pad) 0;font-size:11px;color:var(--muted);max-width:60em}
+.foot{padding:20px var(--pad) var(--pad)}
+.back-next{display:flex;justify-content:space-between;font-size:12px;padding:clamp(40px,6vw,90px) 0 clamp(60px,10vw,140px)}.back-next a:hover{opacity:.6}
+.foot .art{max-width:min(720px,70vw);margin:0 auto 24px;aspect-ratio:16/6}
+.contact{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;font-size:12px;gap:var(--pad)}
+.contact .pills{justify-self:center}.contact time{justify-self:end;color:var(--muted);font-variant-numeric:tabular-nums}
+@media(max-width:600px){.tour{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.p-head,.about,.sec{grid-template-columns:1fr;row-gap:20px}.facts{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.sw{grid-template-columns:repeat(3,1fr)}.tour{grid-template-columns:1fr 1fr}.contact{grid-template-columns:1fr;gap:16px}.contact .pills,.contact time{justify-self:start}}
+/* larger paragraph text (web page only) */
+.p-over p,.about .body,.sec .body{font-size:14px;line-height:1.5}
+.steps{font-size:14px;line-height:1.5}
+.facts div{font-size:14px}
+.card p,.card .b{font-size:14px;line-height:1.5}
+.tour button{font-size:14px}.tour span{font-size:13px}
+.note{font-size:13px;line-height:1.5}
+
+/* Footer: the same on every page as on the homepage (wide artwork, then the contact row). */
+.foot{--fpad:4.4vw;--fgap:2vw;--fsmall:clamp(13px,1.25vw,26px);padding:0 var(--fpad) var(--fpad)}
+.foot .art{max-width:none;margin:0;aspect-ratio:16/9;background:none}
+.foot .art img{width:100%;height:100%;display:block;object-fit:contain}
+.foot .art .media{width:100%;height:100%;background:none}
+.foot .contact{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;font-size:var(--fsmall);column-gap:var(--fgap);row-gap:16px;padding-top:1vw}
+.foot .contact>span{text-transform:uppercase}
+.foot .contact .pills{display:flex;justify-self:center;gap:.35em;position:relative;left:.4vw}
+.foot .contact .pill{font-size:calc(var(--fsmall)*.85);border-radius:.4em;padding:.45em .6em}
+.foot .contact time{justify-self:end}
+@media (max-width:760px){.foot .contact{grid-template-columns:1fr}.foot .contact .pills{justify-self:start;left:0}.foot .contact time{justify-self:start}}
+
+.demo{justify-items:stretch}.demo-bar{width:100%}
+.frame.steam{width:100%;aspect-ratio:auto;background:#07090C;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.frame.steam iframe{position:static;width:100%;height:1200px}
+
+.frame.steam .load{color:#7E8B97}
+.sw div{color:#F2F5F7}.sw div.l{color:#07090C}
+</style>
+</head>
+<body class="project">
+<header class="topbar">
+  <nav class="crumbs"><a href="%BASE_URL%">Home</a><span>↳</span><a href="%BASE_URL%#works">Works</a><span>↳</span><b>Steam</b></nav>
+  <div class="topright"><button id="themeBtn" class="theme" aria-label="Toggle light and dark mode"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7 1a6 6 0 0 0 0 12z" fill="currentColor"/></svg></button><time id="clock" class="clock"></time></div>
+</header>
+<main>
+  <section class="p-head">
+    <div class="p-title"><h1>Steam redesign</h1></div>
+    <div class="p-over"><small>Overview</small><p>Steam is the biggest PC gaming platform, but its desktop client buries the one thing people open it for: playing. This UX/UI case study redesigns the Steam game launcher, layering Library, Store and Community around two kinds of player, and ships as a live, clickable prototype with its own UI toolkit and design system.</p></div>
+  </section>
+  <section class="p-top"><div class="media"><img alt="Steam redesign concept: Library screen of the Steam desktop client" src="art/cover.jpg" width="1024" height="621" fetchpriority="high" decoding="async"></div></section>
+  <section class="about">
+    <h2>About the project</h2>
+    <div class="body">
+      <p>Most visits to the Steam app are about getting back into a game: resume in one click, and know the game is ready before pressing Play. Some visits go deeper: a game library of hundreds of titles, downloads and updates, achievements and stats. The redesign serves both without making either wait.</p>
+      <p>The redesign comes from three inputs: my original Steam concept, an audit of every feature in today's desktop client and Steam Deck, and what players complain about in reviews and on the Steam forums (UX research on real user pain points), like a home screen full of promotions, updates that block Play, and recommendations that don't feel personal. Ideas from PlayStation's weekly wrap-up, Xbox's closest unlocks and Epic Games' XP shaped the player stats and data visualization.</p>
+      <p>The look takes cues from Ash Thorp's film interfaces: glass tiles tinted by the art of the game you are playing, oversized light numerals and small technical labels. Every button effect was studied side by side before it went in.</p>
+    </div>
+  </section>
+  <section class="facts">
+    <div><small>Role</small>UX research, UI design, interaction design, design system, prototyping</div>
+    <div><small>Platform</small>Steam desktop client (PC)</div>
+    <div><small>Year</small>2026</div>
+    <div><small>Built with</small>HTML, CSS, JavaScript, GitHub Pages</div>
+  </section>
+
+  <section class="demo" id="demo">
+    <div class="demo-bar"><span class="hint">Live prototype · click a game for its page, press Play, switch tabs.</span>
+      <div class="pills"><button class="pill on" data-screen="library">Library</button><button class="pill" data-screen="store">Store</button><button class="pill" data-screen="community">Community</button><a class="pill" href="prototype.html?v=3775bfdc" target="_blank" rel="noopener">Open full screen ↗</a><a class="pill" href="toolkit.html" data-drawer="toolkit">UI toolkit</a><a class="pill" href="study.html" data-drawer="study">UI study</a></div></div>
+    <div class="frame steam" id="hmiFrame"><div class="load">Loading Steam…</div><iframe id="hmi" title="Steam dashboard prototype" src="prototype.html#library" loading="eager"></iframe></div>
+  </section>
+
+
+  <section class="shots" id="shots">
+    <h2>Screens from the prototype</h2>
+<figure class="sc" style="margin:0"><div class="bg" style="background-image:url(https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/library_hero.jpg)"></div><div class="win" data-src="prototype.html?v=4960ee5e&amp;shot=1&amp;go=library#library" data-cw="1400" data-ch="640" data-x="20" data-y="50" data-vw="1440" data-vh="1200" data-fill=".86" style="left:4%;top:7%;width:74%;transform:rotateX(8deg) rotateY(16deg) rotateZ(-1.5deg)"><div class="stage" style="width:1440px;height:1200px"><iframe title="Steam redesign, Library: ready to play" tabindex="-1" loading="lazy"></iframe></div></div><div class="win float" data-src="prototype.html?v=4960ee5e&amp;shot=1&amp;go=library&amp;only=mp&amp;w=470#library" data-cw="470" data-ch="0" data-x="0" data-y="0" data-vw="470" data-vh="600" data-auto style="right:4%;bottom:8%;width:28%;transform:rotateX(6deg) rotateY(-14deg) rotateZ(1.5deg) translateZ(60px)"><div class="stage" style="width:470px;height:600px"><iframe title="Steam redesign, Library: ready to play" tabindex="-1" loading="lazy"></iframe></div></div><figcaption class="cap"><b>01</b>Library · ready to play</figcaption></figure>
+<figure class="sc" style="margin:0"><div class="bg" style="background-image:url(https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/library_hero.jpg)"></div><div class="win" data-src="prototype.html?v=4960ee5e&amp;shot=1&amp;go=library&amp;detail=The%20Witcher%203#library" data-cw="1440" data-ch="640" data-x="0" data-y="70" data-vw="1440" data-vh="1200" data-fill=".86" style="left:4%;top:6%;width:66%;transform:rotateX(8deg) rotateY(18deg) rotateZ(-1.5deg)"><div class="stage" style="width:1440px;height:1200px"><iframe title="Steam redesign, Game page: every day you played" tabindex="-1" loading="lazy"></iframe></div></div><div class="win float" data-src="prototype.html?v=4960ee5e&amp;shot=1&amp;go=library&amp;detail=The%20Witcher%203&amp;only=gst&amp;w=860#library" data-cw="860" data-ch="0" data-x="0" data-y="0" data-vw="860" data-vh="600" data-auto style="right:4%;bottom:7%;width:50%;transform:rotateX(6deg) rotateY(-14deg) rotateZ(1deg) translateZ(60px)"><div class="stage" style="width:860px;height:600px"><iframe title="Steam redesign, Game page: every day you played" tabindex="-1" loading="lazy"></iframe></div></div><figcaption class="cap"><b>02</b>Game page · every day you played</figcaption></figure>
+<figure class="sc" style="margin:0"><div class="bg" style="background-image:url(https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/library_hero.jpg)"></div><div class="win" data-src="prototype.html?v=4960ee5e&amp;shot=1&amp;go=store&amp;view=game&amp;game=Elden%20Ring#store" data-cw="1440" data-ch="660" data-x="0" data-y="60" data-vw="1440" data-vh="1200" data-fill=".86" style="left:4%;top:7%;width:68%;transform:rotateX(8deg) rotateY(18deg) rotateZ(-1.5deg)"><div class="stage" style="width:1440px;height:1200px"><iframe title="Steam redesign, Store: a page for every game" tabindex="-1" loading="lazy"></iframe></div></div><div class="win float" data-src="prototype.html?v=4960ee5e&amp;shot=1&amp;go=store&amp;view=game&amp;game=Elden%20Ring&amp;only=sbuy&amp;w=440#store" data-cw="440" data-ch="0" data-x="0" data-y="0" data-vw="440" data-vh="700" data-auto style="right:5%;top:20%;width:27%;transform:rotateX(5deg) rotateY(-16deg) rotateZ(1.5deg) translateZ(60px)"><div class="stage" style="width:440px;height:700px"><iframe title="Steam redesign, Store: a page for every game" tabindex="-1" loading="lazy"></iframe></div></div><figcaption class="cap"><b>03</b>Store · a page for every game</figcaption></figure>
+<figure class="sc" style="margin:0"><div class="bg" style="background-image:url(https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/library_hero.jpg)"></div><div class="win float" data-src="prototype.html?v=4960ee5e&amp;shot=1&amp;go=community&amp;mi=3&amp;only=mk&amp;w=1300#community" data-cw="1300" data-ch="0" data-x="0" data-y="0" data-vw="1300" data-vh="900" data-auto style="left:5%;top:9%;width:90%;transform:rotateX(14deg) rotateY(-8deg) rotateZ(1deg)"><div class="stage" style="width:1300px;height:900px"><iframe title="Steam redesign, Community Market" tabindex="-1" loading="lazy"></iframe></div></div><figcaption class="cap"><b>04</b>Community Market</figcaption></figure>
+<figure class="sc" style="margin:0"><div class="bg" style="background-image:url(https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/library_hero.jpg)"></div><div class="win" data-src="prototype.html?v=4960ee5e&amp;shot=1&amp;go=library&amp;panel=friends#library" data-cw="700" data-ch="620" data-x="740" data-y="0" data-vw="1440" data-vh="1200" data-fill=".86" style="left:6%;top:7%;width:52%;transform:rotateX(8deg) rotateY(18deg) rotateZ(-1.5deg)"><div class="stage" style="width:1440px;height:1200px"><iframe title="Steam redesign, Friends: a menu on every player card" tabindex="-1" loading="lazy"></iframe></div></div><div class="win float" data-src="prototype.html?v=4960ee5e&amp;shot=1&amp;go=community&amp;only=on&amp;w=760#community" data-cw="760" data-ch="0" data-x="0" data-y="0" data-vw="760" data-vh="600" data-auto style="right:5%;bottom:8%;width:38%;transform:rotateX(6deg) rotateY(-14deg) rotateZ(1deg) translateZ(60px)"><div class="stage" style="width:760px;height:600px"><iframe title="Steam redesign, Friends: a menu on every player card" tabindex="-1" loading="lazy"></iframe></div></div><figcaption class="cap"><b>05</b>Friends · a menu on every player card</figcaption></figure>
+  </section>
+
+  <section class="docs" id="docs">
+    <h2>Behind the design</h2>
+    <div class="row">
+      <a class="doc" href="toolkit.html" data-drawer="toolkit"><span class="go">OPEN</span><small>UI toolkit</small><h3>Every token and component</h3><p>Colour, one-hue data ramp, type, spacing, concentric corners, the three button heights, menus, dialogs, meters, bitmap heatmaps and motion. The prototype is built from nothing else.</p><span class="nums"><span><b>5</b>Data steps</span><span><b>3</b>Button heights</span><span><b>40+</b>Pixel icons</span></span></a>
+      <a class="doc" href="study.html" data-drawer="study"><span class="go">OPEN</span><small>UI study</small><h3>Measured, then fixed</h3><p>Every screen measured at 1440 × 900: button heights, empty space, image resolution, corners, colours and dead buttons. Each problem became a rule in the toolkit.</p><span class="nums"><span><b>9</b>Rules</span><span><b>23 → 0</b>Low-res images</span><span><b>6 → 0</b>Dead buttons</span></span></a>
+    </div>
+  </section>
+  <section class="sec">
+    <h2>Design approach</h2>
+    <div class="body"><p>Every screen of the Steam UI is layered. The top answers the first question, “can I just play?”, with the game you were in and a Play button that already shows whether it is ready. The depth below holds the full library, filters and stats. Only one thing on a screen is loud: the main Play, with Steam’s blue and green turning around its edge and a key you press down.</p><p>Store and Community follow the same layers. Store puts deals on games you already care about first, then picks that say why, then browsing. Community puts friends who are online first, then their activity, then Workshop, discussions and the market.</p></div>
+  </section>
+  <div class="steps">
+    <div><b>01</b>Brand and v1 study<p>Steam's logo rules, colour roles and type, and what my first concept got right and wrong.</p></div>
+    <div><b>02</b>Client audit<p>Every feature of today's desktop client and Steam Deck: kept, moved or improved.</p></div>
+    <div><b>03</b>Reviews and benchmarks<p>Player complaints grouped into pain points, plus ideas from PlayStation, Xbox, Epic and Battle.net.</p></div>
+    <div><b>04</b>Prototype, toolkit and study<p>A clickable dashboard, the UI toolkit it is built from, and a measured UI study that turned every problem into a rule.</p></div>
+  </div>
+  <section class="sec">
+    <h2>Key UX features</h2>
+    <div class="body"><p>Each feature answers a user pain point from the research.</p></div>
+  </section>
+  <div class="cards">
+    <div class="card"><small>01 · READY TO PLAY</small><h3>Back in one click</h3><p>Resume shows where you stopped and how far you are. Every Play button shows its real state, so an update never surprises you after you click.</p></div>
+    <div class="card"><small>02 · ONE BUTTON</small><h3>Install to Running in one place</h3><p>The same button goes Install, Downloading, Play, Launching, Running, and smoothly reshapes itself at each step.</p></div>
+    <div class="card"><small>03 · GAME PAGE</small><h3>Click a game, see everything</h3><p>Progress, play time, achievements, friends who play and Steam's own tabs. Hovering a card still offers a quick Play.</p></div>
+    <div class="card"><small>04 · CONNECTED</small><h3>Everything leads somewhere</h3><p>Search finds games, store items and friends. Every store game has its own page and a working cart. Friends, notifications, your account and a Discord connection open from the top bar, with menus on every player card.</p></div>
+    <div class="card"><small>05 · STATS</small><h3>Numbers you can question</h3><p>Switch between week, month, year and all time, and point at any bar, segment or day to see the hours and the game behind it.</p></div>
+    <div class="card"><small>06 · GLASS</small><h3>Follows your game</h3><p>The glass behind every tile is tinted by the art of the game you are looking at, so the dashboard changes mood with it.</p></div>
+  </div>
+  <section class="sec">
+    <h2>Design system</h2>
+    <div class="body"><p>One set of tokens runs the whole prototype: Steam navy as the ground, glass tiles, blue for information, green only for Play and buying. Figtree for reading, JetBrains Mono for labels, a 4 and 8 px spacing scale, three button heights with one height per row, concentric corners, one blue for all data and three motion curves. <a href="toolkit.html" data-drawer="toolkit">See every token and component in the UI toolkit</a></p><p>After the first build I measured every screen instead of judging by eye: button heights in each row, empty space in tiles, image resolution and corners. Nine rules came out of it. <a href="study.html" data-drawer="study">Read the UI study</a></p></div>
+  </section>
+  <div class="sw">
+    <div style="background:#07090C;box-shadow:inset 0 0 0 1px #2a2a2a">Ground<br>#07090C</div>
+    <div style="background:#10151C;box-shadow:inset 0 0 0 1px #2a2a2a">Glass<br>16 21 28 · 52%</div>
+    <div class="l" style="background:#66C0F4">Steam blue<br>#66C0F4</div>
+    <div class="l" style="background:#59BF40">Play green<br>#59BF40</div>
+    <div class="l" style="background:#FFC82C">Achievement<br>#FFC82C</div>
+    <div style="background:#E35E1C">Live<br>#E35E1C</div>
+  </div>
+  <section class="sec">
+    <h2>Built for the web</h2>
+    <div class="body"><p>A front-end prototype in plain HTML, CSS and JavaScript, no framework. One stylesheet and one script power both the dashboard and the UI toolkit, so the two can never drift apart.</p></div>
+  </section>
+
+  <p class="note">This is a personal design study, not an official Valve or Steam product. Game artwork belongs to its publishers. Play times, prices, friends and market figures in the prototype are sample data.</p>
+</main>
+<footer class="foot">
+  <!--project-nav-->
+  <div class="art media"><img src="%BASE_URL%media/home/footer.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+  <div class="contact"><span>LET'S GET IN TOUCH</span><div class="pills"><a class="pill" target="_blank" rel="noopener" href="https://www.instagram.com/oneashiish/">Instagram</a><a class="pill" target="_blank" rel="noopener" href="https://www.behance.net/ashiishkumar">Behance</a><a class="pill" target="_blank" rel="noopener" href="https://www.linkedin.com/in/oneashiish/">LinkedIn</a></div><time id="clock2"></time></div>
+</footer>
+<script>
+(function () {
+  const root = document.documentElement, btn = document.getElementById('themeBtn');
+  btn.addEventListener('click', () => { const t = root.dataset.theme === 'light' ? 'dark' : 'light'; root.dataset.theme = t; try { localStorage.setItem('theme', t); } catch (e) {} });
+  const tick = () => { const d = new Date(); document.getElementById('clock').textContent = d.toLocaleTimeString('en-GB'); document.getElementById('clock2').textContent = d.toLocaleTimeString('en-US'); };
+  tick(); setInterval(tick, 1000);
+  // the live dashboard: drawn at 1440 x 900 and scaled to the frame
+  const ifr = document.getElementById('hmi'), fr = document.getElementById('hmiFrame');
+  const MODE = 'c';
+  if (MODE === 'scaled') { const fit = () => { ifr.style.transform = 'scale(' + (fr.clientWidth / 1440) + ')'; }; new ResizeObserver(fit).observe(fr); fit(); }
+  // phones and tablets: draw the dashboard at desktop width and scale it down, so it never squeezes
+  const fitW = () => { const k = fr.clientWidth < 1100 ? fr.clientWidth / 1280 : 1; ifr.style.transformOrigin = '0 0'; ifr.style.width = k < 1 ? '1280px' : ''; ifr.style.maxWidth = k < 1 ? 'none' : ''; ifr.style.transform = k < 1 ? 'scale(' + k + ')' : ''; fr.style.height = k < 1 ? (ifr.offsetHeight * k) + 'px' : ''; };
+  new ResizeObserver(fitW).observe(fr);
+  if (MODE === 'a' || MODE === 'c') { let ro2; const hook = () => { const d = ifr.contentDocument; if (!d || !d.body || !d.getElementById('app')) return; const grow = () => { ifr.style.height = d.body.scrollHeight + 'px'; fitW(); }; if (ro2) ro2.disconnect(); ro2 = new ResizeObserver(grow); ro2.observe(d.body); ro2.observe(d.getElementById('app')); grow(); }; ifr.addEventListener('load', hook); hook(); }
+  ifr.addEventListener('load', () => fr.classList.add('ready')); setTimeout(() => fr.classList.add('ready'), 6000);
+  const win = () => { try { return ifr.contentWindow; } catch (e) { return null; } };
+  const show = (screen) => { const w = win(); if (!w) return; if (w.location.hash !== '#' + screen) w.location.hash = screen;
+    document.querySelectorAll('[data-screen]').forEach(x => x.classList.toggle('on', x.dataset.screen === screen)); };
+  document.querySelectorAll('[data-screen]').forEach(b => b.addEventListener('click', () => show(b.dataset.screen)));
+  ifr.addEventListener('load', () => { const w = win(); if (w) w.addEventListener('hashchange', () => { const s = w.location.hash.slice(1) || 'library'; document.querySelectorAll('[data-screen]').forEach(x => x.classList.toggle('on', x.dataset.screen === s)); }); });
+})();
+</script>
+
+<script>
+// crisp crops of the live prototype: no 3D, scaled close to 1:1, floating tiles sized to their content
+(() => {
+  const fit = (w) => {
+    const st = w.querySelector('.stage'), cw = +w.dataset.cw, k = w.clientWidth / cw;
+    st.style.transform = 'translate(' + (-(+w.dataset.x) * k) + 'px,' + (-(+w.dataset.y) * k) + 'px) scale(' + k + ')';
+    if (!w.hasAttribute('data-auto')) { const fill = +w.dataset.fill || 0, ph = w.parentElement.clientHeight; w.style.height = (fill ? Math.min(fill * ph, (+w.dataset.vh - +w.dataset.y) * k) : +w.dataset.ch * k) + 'px'; }
+    else if (w._h) w.style.height = (w._h * k) + 'px';
+  };
+  const measure = (w) => {
+    const f = w.querySelector('iframe'); let n = 0;
+    const tick = () => { n++; try { const a = f.contentDocument && f.contentDocument.getElementById('app'); const s = a && [...a.querySelectorAll('section')].find(e => e.offsetParent); if (s) { const h = Math.ceil(s.getBoundingClientRect().bottom - a.getBoundingClientRect().top); if (h > 40) { w._h = h; w.querySelector('.stage').style.height = Math.max(h, 10) + 'px'; fit(w); w.classList.add('ready'); } } } catch (e) {} if (n < 30) setTimeout(tick, 200); };
+    tick();
+  };
+  const all = [...document.querySelectorAll('.sc .win')];
+  all.forEach(fit); addEventListener('resize', () => all.forEach(fit));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target);
+    e.target.querySelectorAll('.win').forEach(w => { const f = w.querySelector('iframe'); f.addEventListener('load', () => { if (w.hasAttribute('data-auto')) measure(w); else setTimeout(() => w.classList.add('ready'), 900); }); f.src = w.dataset.src; }); }), { rootMargin: '500px' });
+  document.querySelectorAll('.sc').forEach(s => io.observe(s));
+})();
+</script>
+
+<div class="drawer" id="drawer" hidden><div class="dr-scrim" data-close></div>
+<aside class="dr-panel" role="dialog" aria-modal="true" aria-labelledby="drTitle"><header class="dr-head"><small id="drKind">UI toolkit</small><h2 id="drTitle">Every token and component</h2><span class="sp"></span><a id="drOpen" href="toolkit.html" target="_blank" rel="noopener">Open in new tab ↗</a><button type="button" data-close aria-label="Close">Close ✕</button></header>
+<div class="dr-body"><div class="dr-load">LOADING…</div><iframe id="drFrame" title="UI toolkit"></iframe></div></aside></div>
+<script>
+// toolkit and study open in a side window, like scrolling a PDF inside the page
+(() => {
+  const d = document.getElementById('drawer'), f = document.getElementById('drFrame'), T = { toolkit: ['UI toolkit', 'Every token and component', 'toolkit.html'], study: ['UI study', 'Measured, then fixed', 'study.html'] };
+  let back = null, cur = '';
+  const open = (k) => { const t = T[k]; back = document.activeElement; document.getElementById('drKind').textContent = t[0]; document.getElementById('drTitle').textContent = t[1]; document.getElementById('drOpen').href = t[2]; f.title = t[0];
+    if (cur !== k) { f.src = t[2]; cur = k; }
+    d.hidden = false; document.documentElement.classList.add('dr-lock'); requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add('on'))); setTimeout(() => d.querySelector('[data-close]:not(.dr-scrim)').focus(), 300); };
+  const close = () => { d.classList.remove('on'); document.documentElement.classList.remove('dr-lock'); setTimeout(() => { d.hidden = true; }, 600); if (back) back.focus({ preventScroll: true }); };
+  document.addEventListener('click', (e) => { const a = e.target.closest('[data-drawer]'); if (a && !e.metaKey && !e.ctrlKey) { e.preventDefault(); open(a.dataset.drawer); } if (e.target.closest('[data-close]')) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !d.hidden) close(); });
+  f.addEventListener('load', () => { d.querySelector('.dr-load').style.display = 'none'; });
+})();
+</script>
+</body>
+</html>

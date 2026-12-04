@@ -190,11 +190,11 @@
       "year": "2026",
       "cover": "/media/steam/cover.jpg",
       "logo": "/media/steam/logo.png",
-      "overview": "Steam is the world's largest gaming platform, but its desktop dashboard feels dated, cluttered, and overwhelming for modern users. The redesign aims to deliver a clean, intelligent, system-level dashboard with improved clarity, discoverability, and personalization.",
+      "overview": "Steam is the biggest PC gaming platform, but its desktop client buries the one thing people open it for: playing. This UX/UI case study redesigns the Steam game launcher as a live, clickable prototype with its own UI toolkit and design system.",
       "top_images": [
         "/media/steam/image-1.jpg"
       ],
-      "about_text": "Steam has two user types: the heavy gamer who seeks stats, and the casual gamer who prioritizes immediate access. The project aims to have a uniform interface to satisfy both users.",
+      "about_text": "Most visits to Steam are about getting back into a game. Some go deeper: a large library, downloads, achievements and stats. The redesign serves both without making either wait.",
       "intro_title": "",
       "intro_text": "",
       "media": [
@@ -228,7 +228,8 @@
           "src": "/media/steam/screen-6.png",
           "caption": ""
         }
-      ]
+      ],
+      "custom_page": "custom-pages/steam.html"
     },
     {
       "slug": "instrument",
