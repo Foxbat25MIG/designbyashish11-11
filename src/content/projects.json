@@ -228,7 +228,8 @@
           "src": "/media/steam/screen-6.png",
           "caption": ""
         }
-      ]
+      ],
+      "custom_page": "custom-pages/steam.html"
     },
     {
       "slug": "instrument",
