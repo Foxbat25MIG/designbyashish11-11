@@ -9,13 +9,39 @@
 <meta property="og:image" content="https://designbyashish.com/friends/bg-collage.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Fuzzy+Bubbles:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+  .mobile{display:none}
+  @media (max-width:700px){
+    .hero{display:none}
+    .mobile{display:flex;flex-direction:column;min-height:100svh;padding:1.2rem 1.2rem 2rem;
+            background:#8a3cf0 url(bg-collage-m.jpg) center/cover}
+    .mobile .logo img{height:44px;filter:brightness(0) invert(1)}
+    .mobile .hello{margin:7vh 0 0 6%;display:flex;flex-direction:column}
+    .mobile .hello .ciao{width:52%}
+    .mobile .hello .name{width:50%;margin:-4% 0 0 28%}
+    .mobile .mcard{width:108%;margin:6% -4% 0;max-width:none}
+    .mobile .go{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:.4rem;padding-top:2rem}
+    .mobile .chev{color:#fff;font-size:1.6rem;line-height:1;animation:bob 1.6s ease-in-out infinite}
+    @keyframes bob{50%{transform:translateY(5px)}}
+  }
+</style>
 </head>
 <body>
 <main class="hero">
   <img src="hero.png" width="1761" height="1021" alt="Ciaooo, I'm Ashish, and I want to photograph all my friends">
-  <div class="cta">
-    <a class="btn w" href="join.html">Know more</a>
-    <a class="btn y" href="join.html#join">I'm in! 📸</a>
+  <div class="cta"><a class="btn y" href="join.html">Know more</a></div>
+</main>
+
+<main class="mobile">
+  <a class="logo" href="https://designbyashish.com" aria-label="designbyashish.com"><img src="m-ashish.png" alt=""></a>
+  <div class="hello">
+    <img class="ciao" src="m-ciao.png" alt="Ciaooo, I'm">
+    <img class="name" src="m-ashish.png" alt="Ashish">
+  </div>
+  <img class="mcard" src="m-card.png" alt="Sketch of Ashish with a camera: and I want to photograph all my friends">
+  <div class="go">
+    <a class="btn y" href="join.html">Know more</a>
+    <span class="chev" aria-hidden="true">⌄</span>
   </div>
 </main>
 </body>
