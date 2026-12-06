@@ -6,7 +6,7 @@
 <meta name="description" content="I want to photograph all my friends. Sunday 13 Dec, 12:30, Parco del Valentino, Torino.">
 <meta property="og:title" content="Ciao, I'm Ashish — and I want to photograph all my friends">
 <meta property="og:description" content="Sunday 13 Dec · 12:30 · Parco del Valentino. Come for photographs, stay for the vibe.">
-<meta property="og:image" content="https://designbyashish.com/friends/bg-collage.jpg">
+<meta property="og:image" content="https://designbyashish.com/friends/bg-desktop.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Fuzzy+Bubbles:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
@@ -14,11 +14,11 @@
   @media (max-width:700px){
     .hero{display:none}
     .mobile{display:flex;flex-direction:column;min-height:100svh;padding:1.2rem 1.2rem 2rem;
-            background:#8a3cf0 url(bg-collage-m.jpg) center/cover}
-    .mobile .logo img{height:44px;filter:brightness(0) invert(1)}
+            background:#8a3cf0 url(bg-mobile.jpg) center/cover}
+    .mobile .logo{color:#fff;width:46px;display:block}.mobile .logo svg{width:100%;height:auto}
     .mobile .hello{margin:7vh 0 0 6%;display:flex;flex-direction:column}
     .mobile .hello .ciao{width:52%}
-    .mobile .hello .name{width:50%;margin:-4% 0 0 28%}
+    .mobile .hello .name{width:50%;margin:-24% 0 0 28%}
     .mobile .mcard{width:108%;margin:6% -4% 0;max-width:none}
     .mobile .go{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:.4rem;padding-top:2rem}
     .mobile .chev{color:#fff;font-size:1.6rem;line-height:1;animation:bob 1.6s ease-in-out infinite}
@@ -33,7 +33,17 @@
 </main>
 
 <main class="mobile">
-  <a class="logo" href="https://designbyashish.com" aria-label="designbyashish.com"><img src="m-ashish.png" alt=""></a>
+  <a class="logo" href="https://www.instagram.com/oneashiish/" target="_blank" rel="noopener" aria-label="Ashish on Instagram">
+    <svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+      <g filter="url(#rough)">
+        <path d="M17 7 C9 7 7 10 7 18 L7 42 C7 51 10 53 18 53 L42 53 C51 53 53 50 53 42 L53 17 C53 9 50 7 42 7 Z" stroke-width="3.2"/>
+        <path d="M19 9 C12 10 9 12 9.5 20 M51 40 C51 48 48 51 41 51" stroke-width="1.4" opacity=".7"/>
+        <path d="M30 19 C23 19 19 24 19.5 30.5 C20 37 25 41 31 40.5 C37 40 41 35 40.5 29 C40 23 36 19 30 19 Z" stroke-width="3"/>
+        <path d="M43.5 14.5 l.6 .4" stroke-width="5"/>
+      </g>
+    </svg>
+  </a>
   <div class="hello">
     <img class="ciao" src="m-ciao.png" alt="Ciaooo, I'm">
     <img class="name" src="m-ashish.png" alt="Ashish">
