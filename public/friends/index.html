@@ -14,13 +14,16 @@
   .grainy img{display:block;width:100%;height:auto}
   .grainy::after{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     -webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat}
+  .logo{position:absolute;top:1.4rem;left:1.6rem;z-index:5;color:#fff;width:48px;display:block;transition:transform .15s}
+  .logo:hover{transform:rotate(-6deg) scale(1.06)}
+  .logo svg{width:100%;height:auto}
   .mobile{display:none}
   @media (max-width:700px){
     .hero{display:none}
-    .mobile{display:flex;flex-direction:column;min-height:100svh;padding:1.2rem 1.2rem 2rem;
+    .mobile{display:flex;flex-direction:column;min-height:100svh;padding:4.6rem 1.2rem 2rem;
             background:#8a3cf0 url(bg-mobile.jpg) center/cover}
-    .mobile .logo{color:#fff;width:46px;display:block}.mobile .logo svg{width:100%;height:auto}
-    .mobile .hello{margin:7vh 0 0 6%;display:flex;flex-direction:column}
+    
+    .mobile .hello{margin:2vh 0 0 6%;display:flex;flex-direction:column}
     .mobile .hello .ciao{width:52%}
     .mobile .hello .name{width:50%;margin:-24% 0 0 28%}
     .mobile .mcard{width:108%;margin:6% -4% 0;max-width:none}
@@ -31,12 +34,6 @@
 </style>
 </head>
 <body>
-<main class="hero">
-  <span class="grainy" style="--m:url(hero.webp)"><img src="hero.webp" width="1761" height="1021" alt="Ciaooo, I'm Ashish, and I want to photograph all my friends"></span>
-  <div class="cta"><a class="btn y" href="join.html">Know more</a></div>
-</main>
-
-<main class="mobile">
   <a class="logo" href="https://www.instagram.com/oneashiish/" target="_blank" rel="noopener" aria-label="Ashish on Instagram">
     <svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
       <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
@@ -48,6 +45,12 @@
       </g>
     </svg>
   </a>
+<main class="hero">
+  <span class="grainy" style="--m:url(hero.webp)"><img src="hero.webp" width="1761" height="1021" alt="Ciaooo, I'm Ashish, and I want to photograph all my friends"></span>
+  <div class="cta"><a class="btn y" href="join.html">Know more</a></div>
+</main>
+
+<main class="mobile">
   <div class="hello">
     <img class="ciao" src="m-ciao.png" alt="Ciaooo, I'm">
     <img class="name" src="m-ashish.png" alt="Ashish">
