@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The plan — Photo day with Ashish</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="top"><a href="./">← Ciao, I'm Ashish</a></nav>
+
+<section>
+  <h2><span>Why I'm doing this</span></h2>
+  <p>I want to build a photo library of the people in my life. One portrait of each friend, with something that says who they are.
+     You get your photos, I get the collection, and we all get a Sunday in the park together.</p>
+</section>
+
+<section>
+  <h2><span>The plan</span></h2>
+  <p>Everyone meets at one spot where I've set up my camera. I take your portrait, and then we hang out: picnic, food, drinks, new people.</p>
+  <div class="facts">
+    <div class="card"><b>When</b>Sunday 13 Dec<br>from 12:30</div>
+    <div class="card"><b>Where</b><a href="https://maps.google.com/?q=Parco+del+Valentino,+Torino" target="_blank" rel="noopener">Parco del Valentino, Torino ↗</a></div>
+    <div class="card"><b>Cost</b>Free, just come</div>
+  </div>
+  <div class="purple">
+    <h3>The theme: bring one object 🪴</h3>
+    <p>Bring something you want to be photographed with: a music instrument, a pot, a plant, a teacup… anything that feels like <em>you</em>.</p>
+  </div>
+  <div class="purple" style="background:var(--yellow);color:var(--ink)">
+    <h3>Make it a picnic 🍷🥪</h3>
+    <p>Bring some food or drinks to share. Bring a friend too. <strong>Come for the photographs, stay for the vibe.</strong></p>
+  </div>
+</section>
+
+<section id="join">
+  <h2><span>I'm in!</span></h2>
+  <p style="margin-bottom:1rem">Leave your name and email and I'll send you your photos afterwards.</p>
+  <div class="card" id="form"></div>
+</section>
+
+<section class="center" id="coffee" hidden>
+  <h2><span>Buy me a coffee</span></h2>
+  <p>It's all free. If you love your photos and want to help with film, lenses or snacks, a coffee goes a long way. ☕</p>
+  <p style="margin-top:1rem"><a class="btn y" id="bmc" target="_blank" rel="noopener">☕ Buy me a coffee</a></p>
+</section>
+
+<footer>Made with love by <a href="https://designbyashish.com">Ashish</a> · Torino</footer>
+
+<script>
+  // ✏️ Fill these two in:
+  const TALLY_ID = "";      // from your Tally link: tally.so/r/XXXXXX → "XXXXXX"
+  const BMC_USER = "";      // from buymeacoffee.com/YOURNAME → "YOURNAME"
+
+  const form = document.getElementById("form");
+  if (TALLY_ID) {
+    form.innerHTML = `<iframe src="https://tally.so/embed/${TALLY_ID}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
+      width="100%" height="560" frameborder="0" title="Sign up"></iframe>`;
+    const s = document.createElement("script"); s.src = "https://tally.so/widgets/embed.js"; document.body.appendChild(s);
+  } else {
+    form.innerHTML = `<p class="soon">Sign-up opens in a moment ✨<br>Check back soon, or just text Ashish.</p>`;
+  }
+  if (BMC_USER) {
+    document.getElementById("bmc").href = "https://buymeacoffee.com/" + BMC_USER;
+    document.getElementById("coffee").hidden = false;
+  }
+</script>
+</body>
+</html>
