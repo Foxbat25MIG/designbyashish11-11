@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grove — grow habits together</title>
+<meta name="description" content="Grove: a habit tracker where friends keep streaks and grow a shared grove together. Prototype.">
+<meta name="theme-color" content="#F6F4EE">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Grove">
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;background:#E7E3D8;color:#1C1C1E;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:32px 16px}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.caption{font-size:13px;color:#5A5A60;text-align:center}
+.caption b{color:#1C1C1E}
+.phone{width:390px;height:844px;border-radius:48px;background:#F6F4EE;box-shadow:0 0 0 10px #1C1C1E,0 30px 60px rgba(0,0,0,.25);overflow:hidden;display:flex;flex-direction:column;position:relative}
+.scroll{flex:1;min-height:0;overflow-y:auto;padding:54px 16px 16px;display:flex;flex-direction:column;gap:14px}
+.screen{display:none}
+.screen.on{display:flex}
+.eyebrow{font-size:13px;font-weight:600;color:#6B6B70;text-transform:uppercase;letter-spacing:.4px}
+h1{margin:2px 0 0;font-size:34px;font-weight:700;letter-spacing:.4px}
+h2{margin:0;padding:0 4px;font-size:20px;font-weight:700}
+.card{background:#fff;border-radius:18px}
+.muted{color:#6B6B70}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat{padding:14px;display:flex;flex-direction:column;gap:6px;text-align:left;border:0}
+.stat .lbl{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#6B6B70}
+.stat .num{font-size:30px;font-weight:700}
+.stat .num span{font-size:15px;font-weight:500;color:#6B6B70}
+.stat .sub{font-size:12px;color:#6B6B70}
+.bar{height:8px;border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:#2F7D4F;border-radius:4px;transition:width .3s}
+.habit{width:100%;min-height:58px;border:0;background:transparent;display:flex;align-items:center;gap:12px;padding:0 14px;text-align:left;border-bottom:1px solid #EEEBE3}
+.habit:last-child{border-bottom:0}
+.tick{width:28px;height:28px;border-radius:14px;border:2px solid #C7C3B8;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.habit.done .tick{background:#2F7D4F;border-color:#2F7D4F}
+.habit .tick svg{opacity:0}
+.habit.done .tick svg{opacity:1}
+.habit .name{flex:1;font-size:17px}
+.habit .tgt{font-size:15px;color:#6B6B70}
+nav{height:83px;padding:8px 12px 0;background:rgba(255,255,255,.92);border-top:1px solid #E2DED3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:600;color:#6B6B70}
+nav button.on{color:#2F7D4F}
+.pill{font-size:13px;font-weight:600;border-radius:10px;padding:4px 10px}
+.btn{min-height:50px;border:0;border-radius:14px;font-size:17px;font-weight:600}
+.dot{flex:0 1 32px;aspect-ratio:1;min-width:0;border-radius:16px;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.member{flex:1;min-height:64px;border:2px solid transparent;background:#fff;border-radius:16px;padding:10px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left}
+.member.on{border-color:#2F7D4F}
+.feed{display:flex;align-items:center;gap:10px;padding:12px 14px;font-size:15px}
+@media (max-width:500px){
+  body{padding:0;background:#F6F4EE;justify-content:flex-start}
+  .caption{display:none}
+  .phone{width:100%;height:100vh;height:100dvh;border-radius:0;box-shadow:none}
+  .scroll{padding-top:max(20px,env(safe-area-inset-top))}
+  nav{height:auto;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+}
+</style>
+</head>
+<body>
+<p class="caption"><b>Grove</b> · grow habits together · clickable prototype</p>
+
+<div class="phone">
+
+  <!-- TODAY -->
+  <div class="scroll screen on" id="today">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;padding:0 4px">
+      <div><div class="eyebrow" id="dateLbl">Today</div><h1>Today</h1></div>
+      <div style="width:44px;height:44px;border-radius:22px;background:#EADFCF;display:flex;align-items:center;justify-content:center">
+        <svg width="36" height="36" viewBox="0 0 64 64" role="img" aria-label="Your spirit animal, the owl"><use href="#owl"/></svg>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="card stat">
+        <div class="lbl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D9622B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#flame"/></svg>My streak</div>
+        <div class="num">12 <span>days</span></div>
+        <div class="sub" id="dayLbl" style="font-weight:600"></div>
+      </div>
+      <button class="card stat" data-go="friends">
+        <div class="lbl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F7D4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#people"/></svg>Duo streak</div>
+        <div class="num">9 <span>days</span></div>
+        <div class="sub">Waiting on Friend · 10h left</div>
+      </button>
+    </div>
+    <button class="card" data-go="grove" style="background:#E3EEDF;border:0;padding:12px 14px;display:flex;align-items:center;gap:14px;text-align:left">
+      <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="56" rx="26" ry="5" fill="#B7D3A8"/><rect x="29" y="34" width="6" height="22" rx="2" fill="#8A6142"/><circle cx="32" cy="24" r="15" fill="#3E8E5A"/><circle cx="21" cy="30" r="10" fill="#4FA36B"/><circle cx="43" cy="30" r="10" fill="#4FA36B"/><circle cx="26" cy="22" r="2.5" fill="#E8743B"/><circle cx="40" cy="27" r="2.5" fill="#E8743B"/></svg>
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;justify-content:space-between;font-size:15px;font-weight:600"><span>Our Grove · Level 4</span><span style="color:#2F6B45" class="grovePct"></span></div>
+        <div class="bar" style="background:#fff"><i class="groveBar"></i></div>
+        <div style="font-size:12px;color:#3F5A47">Friend watered it 2h ago</div>
+      </div>
+    </button>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;padding:0 4px"><h2 style="padding:0">Daily</h2><span style="font-size:13px" class="muted" id="doneLbl"></span></div>
+      <div class="card" style="overflow:hidden" id="habits">
+        <button class="habit done" data-h><span class="tick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="name">Push-ups</span><span class="tgt">20 reps</span></button>
+        <button class="habit done" data-h><span class="tick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="name">Squats</span><span class="tgt">30 reps</span></button>
+        <button class="habit" data-h><span class="tick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="name">Crunches</span><span class="tgt">20 reps</span></button>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <h2>This week</h2>
+      <div class="card" style="padding:14px;display:flex;align-items:center;gap:12px">
+        <div style="width:44px;height:44px;border-radius:12px;background:#FCE9DE;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C4551F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="4.5" r="2"/><path d="M7 21l3-6 3 2 1 5M10 15l1-6 4 3 3 1M11 9l-4 1-2 3"/></svg>
+        </div>
+        <div style="flex:1;min-width:0"><div style="font-size:17px;font-weight:600">5k run</div><div style="font-size:13px" class="muted">Not yet · 5 days left this week</div></div>
+        <div style="text-align:right"><div style="font-size:17px;font-weight:700">6</div><div style="font-size:11px" class="muted">week streak</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GROVE -->
+  <div class="scroll screen" id="grove" style="gap:12px">
+    <div style="padding:0 4px"><div class="eyebrow">Planted 41 days ago</div><h1>Our Grove</h1></div>
+    <div style="border-radius:22px;overflow:hidden;background:#DCEBF2">
+      <svg width="358" height="214" viewBox="0 0 358 230" preserveAspectRatio="xMidYMax slice" style="display:block;width:100%;height:auto;aspect-ratio:358/214" role="img" aria-label="The shared grove: a fruit tree, young sprouts, the owl and the sloth in the grass, and an empty plot waiting for a new friend">
+        <circle cx="300" cy="44" r="22" fill="#F6D27A"/>
+        <ellipse cx="90" cy="200" rx="160" ry="60" fill="#B7D3A8"/>
+        <ellipse cx="300" cy="210" rx="150" ry="55" fill="#A6C996"/>
+        <rect x="0" y="190" width="358" height="40" fill="#8FBE7E"/>
+        <rect x="250" y="160" width="86" height="46" rx="6" fill="none" stroke="#6F8F62" stroke-width="2" stroke-dasharray="5 5"/>
+        <text x="293" y="187" text-anchor="middle" font-size="11" font-weight="600" fill="#3F5A47" font-family="-apple-system,system-ui,sans-serif">+ new plot</text>
+        <rect x="170" y="100" width="14" height="96" rx="4" fill="#8A6142"/>
+        <path d="M184 140 L214 122" stroke="#8A6142" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="177" cy="78" r="46" fill="#3E8E5A"/><circle cx="140" cy="100" r="30" fill="#4FA36B"/><circle cx="214" cy="100" r="30" fill="#4FA36B"/>
+        <circle cx="160" cy="62" r="6" fill="#E8743B"/><circle cx="198" cy="74" r="6" fill="#E8743B"/><circle cx="146" cy="104" r="6" fill="#E8743B"/><circle cx="212" cy="110" r="6" fill="#E8743B"/>
+        <path d="M96 196 v-14 M96 186 c-6 0 -9 -4 -9 -8 c5 0 9 3 9 8 M96 186 c6 0 9 -4 9 -8 c-5 0 -9 3 -9 8" stroke="#2F7D4F" stroke-width="2.5" fill="#4FA36B" stroke-linecap="round"/>
+        <path d="M228 198 v-12 M228 190 c-5 0 -8 -3 -8 -7 c4 0 8 3 8 7 M228 190 c5 0 8 -3 8 -7 c-4 0 -8 3 -8 7" stroke="#2F7D4F" stroke-width="2.5" fill="#4FA36B" stroke-linecap="round"/>
+        <use href="#owl" transform="translate(36 150) scale(0.75)"/>
+        <use href="#sloth" transform="translate(196 118) scale(0.6)"/>
+      </svg>
+    </div>
+    <div class="card" style="padding:14px;display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;justify-content:space-between;font-size:17px;font-weight:600"><span>Level 4 · Young fruit tree</span><span style="color:#2F6B45" class="grovePct"></span></div>
+      <div class="bar" style="background:#E3EEDF"><i class="groveBar"></i></div>
+      <div style="font-size:13px;line-height:1.4" class="muted">Every goal met waters the grove. Weekly goals grow fruit. Missed days make leaves droop — nothing ever dies.</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <h2>Growing it together</h2>
+      <div style="display:flex;gap:10px">
+        <button class="member on" data-m="Adi: daily fitness + weekly 5k. 34 days met, 5 fruits grown."><span style="font-size:15px;font-weight:600">Adi</span><span style="font-size:12px" class="muted">Owl · +38%</span></button>
+        <button class="member" data-m="Friend: goals set at sign-up. 27 days met, 3 fruits grown."><span style="font-size:15px;font-weight:600">Friend</span><span style="font-size:12px" class="muted">Sloth · +24%</span></button>
+        <button style="width:64px;min-height:64px;border:2px dashed #B9B4A6;background:transparent;border-radius:16px;color:#4A4A4F;font-size:12px;font-weight:600" aria-label="Invite a friend to the grove">+ Invite</button>
+      </div>
+      <div style="font-size:13px;color:#3F5A47;padding:0 4px" id="memberDetail">Adi: daily fitness + weekly 5k. 34 days met, 5 fruits grown.</div>
+    </div>
+    <div class="card" style="overflow:hidden">
+      <div class="feed" style="border-bottom:1px solid #EEEBE3"><span style="width:8px;height:8px;border-radius:4px;background:#2F7D4F"></span><span style="flex:1">Friend finished her daily goals</span><span style="font-size:13px" class="muted">2h</span></div>
+      <div class="feed"><span style="width:8px;height:8px;border-radius:4px;background:#E8743B"></span><span style="flex:1">Adi’s 5k run grew a fruit</span><span style="font-size:13px" class="muted">Sun</span></div>
+    </div>
+  </div>
+
+  <!-- DUO STREAK -->
+  <div class="scroll screen" id="friends">
+    <div style="padding:0 4px"><div class="eyebrow">Adi + Friend</div><h1>Duo streak</h1></div>
+    <div class="card" style="border-radius:22px;padding:18px 16px;display:flex;align-items:center;justify-content:space-between">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px;width:92px">
+        <svg width="72" height="72" viewBox="0 0 64 64" role="img" aria-label="Adi’s owl, energised"><use href="#owl"/></svg>
+        <span style="font-size:13px;font-weight:600;color:#2F6B45">Done</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="#FCE1D2" stroke="#D9622B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#flame"/></svg>
+        <span style="font-size:40px;font-weight:700;line-height:1.05">9</span>
+        <span style="font-size:13px" class="muted">days together</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px;width:92px">
+        <svg width="72" height="72" viewBox="0 0 64 64" role="img" aria-label="Friend’s sloth, still sleepy"><g opacity="0.75"><circle cx="32" cy="34" r="24" fill="#9C8B78"/><ellipse cx="32" cy="37" rx="18" ry="15" fill="#E9DCC8"/><ellipse cx="23" cy="34" rx="6" ry="4" fill="#5B4A3A" transform="rotate(-20 23 34)"/><ellipse cx="41" cy="34" rx="6" ry="4" fill="#5B4A3A" transform="rotate(20 41 34)"/><path d="M20 35 h6 M38 35 h6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="32" cy="41" rx="3" ry="2" fill="#3A2E24"/><path d="M28 47 h8" stroke="#3A2E24" stroke-width="2" stroke-linecap="round"/></g><text x="52" y="14" font-size="10" font-weight="700" fill="#6B6B70">z</text><text x="57" y="7" font-size="8" font-weight="700" fill="#6B6B70">z</text></svg>
+        <span style="font-size:13px;font-weight:600" class="muted">Waiting</span>
+      </div>
+    </div>
+    <div class="card" style="overflow:hidden">
+      <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid #EEEBE3">
+        <div style="flex:1"><div style="font-size:17px;font-weight:600">Adi</div><div style="font-size:13px" class="muted">Rome · 19:10</div></div>
+        <span class="pill" style="color:#2F6B45;background:#E3EEDF">Goals met</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;padding:12px 14px">
+        <div style="flex:1"><div style="font-size:17px;font-weight:600">Friend</div><div style="font-size:13px" class="muted">New York · 13:10</div></div>
+        <span class="pill" style="color:#9A3E15;background:#FCE9DE">10h 50m left today</span>
+      </div>
+    </div>
+    <div class="row2">
+      <button class="btn" id="nudge" style="background:#2F7D4F;color:#fff">Send a nudge</button>
+      <button class="btn" id="five" style="background:#E3EEDF;color:#1F5434">High five</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <h2>This week</h2>
+      <div class="card" style="padding:14px;display:flex;flex-direction:column;gap:10px" id="week"></div>
+    </div>
+  </div>
+
+  <nav aria-label="Main">
+    <button class="on" data-tab="today"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>Today</button>
+    <button data-tab="grove"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-7M12 14c-4 0-7-2.5-7-6a7 7 0 0114 0c0 3.5-3 6-7 6z"/></svg>Grove</button>
+    <button data-tab="friends"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#people"/></svg>Friends</button>
+    <button data-tab="today"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Me</button>
+  </nav>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="owl"><path d="M12 20 L18 30 L24 18Z M52 20 L46 30 L40 18Z" fill="#B9835A"/><circle cx="32" cy="36" r="24" fill="#B9835A"/><ellipse cx="32" cy="45" rx="13" ry="11" fill="#E8D3B5"/><circle cx="23" cy="32" r="8" fill="#fff"/><circle cx="41" cy="32" r="8" fill="#fff"/><circle cx="24" cy="33" r="3.5" fill="#1C1C1E"/><circle cx="40" cy="33" r="3.5" fill="#1C1C1E"/><path d="M29 39 L35 39 L32 44Z" fill="#E8743B"/></g>
+    <g id="sloth"><circle cx="32" cy="34" r="24" fill="#9C8B78"/><ellipse cx="32" cy="37" rx="18" ry="15" fill="#E9DCC8"/><ellipse cx="23" cy="34" rx="6" ry="4" fill="#5B4A3A" transform="rotate(-20 23 34)"/><ellipse cx="41" cy="34" rx="6" ry="4" fill="#5B4A3A" transform="rotate(20 41 34)"/><circle cx="23" cy="34" r="1.8" fill="#fff"/><circle cx="41" cy="34" r="1.8" fill="#fff"/><ellipse cx="32" cy="41" rx="3" ry="2" fill="#3A2E24"/><path d="M27 46 Q32 50 37 46" stroke="#3A2E24" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+    <path id="flame" d="M12 22c4 0 7-3 7-7 0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-2 2-5 5-5 8 0 4 3 7 7 7z"/>
+    <g id="people"><circle cx="9" cy="8" r="3.5"/><circle cx="16" cy="9" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.2c3 .1 5.5 2.3 5.5 5.8"/></g>
+  </defs>
+</svg>
+
+<script>
+(function () {
+  var screens = document.querySelectorAll('.screen');
+  var tabs = document.querySelectorAll('nav button');
+  function show(id) {
+    screens.forEach(function (s) { s.classList.toggle('on', s.id === id); });
+    tabs.forEach(function (t, i) { t.classList.toggle('on', t.dataset.tab === id && i < 3); });
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.dataset.tab); }); });
+  document.querySelectorAll('[data-go]').forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.go); }); });
+
+  document.getElementById('dateLbl').textContent =
+    new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+
+  var habits = document.querySelectorAll('[data-h]');
+  function update() {
+    var done = document.querySelectorAll('[data-h].done').length;
+    var all = done === habits.length;
+    var day = document.getElementById('dayLbl');
+    day.textContent = all ? 'Done for today' : (habits.length - done) + ' left to keep it';
+    day.style.color = all ? '#2F6B45' : '#B4481A';
+    document.getElementById('doneLbl').textContent = done + ' of ' + habits.length + ' done';
+    var pct = (62 + done * 4) + '%';
+    document.querySelectorAll('.grovePct').forEach(function (e) { e.textContent = pct; });
+    document.querySelectorAll('.groveBar').forEach(function (e) { e.style.width = pct; });
+  }
+  habits.forEach(function (h) { h.addEventListener('click', function () { h.classList.toggle('done'); update(); }); });
+  update();
+
+  document.querySelectorAll('.member[data-m]').forEach(function (m) {
+    m.addEventListener('click', function () {
+      document.querySelectorAll('.member[data-m]').forEach(function (x) { x.classList.toggle('on', x === m); });
+      document.getElementById('memberDetail').textContent = m.dataset.m;
+    });
+  });
+
+  document.getElementById('nudge').addEventListener('click', function () { this.textContent = 'Nudge sent'; });
+  document.getElementById('five').addEventListener('click', function () { this.textContent = 'High-fived!'; });
+
+  var L = ['M','T','W','T','F','S','S'];
+  var S = {
+    done: 'background:#2F7D4F;color:#fff',
+    rest: 'background:#D6E6EE;color:#2C4A5A',
+    today: 'background:#fff;color:#9A3E15;border:2px solid #E8743B',
+    none: 'background:#F1EFE9;color:#6B6B70'
+  };
+  var rows = [['Adi', ['done','done','none','none','none','none','none']], ['Friend', ['done','today','rest','none','none','none','none']]];
+  var html = rows.map(function (r) {
+    return '<div style="display:flex;align-items:center;gap:7px"><span style="width:48px;font-size:13px;font-weight:600;color:#4A4A4F">' + r[0] + '</span>' +
+      r[1].map(function (s, i) { return '<span class="dot" style="' + S[s] + '">' + L[i] + '</span>'; }).join('') + '</div>';
+  }).join('');
+  html += '<div style="display:flex;gap:14px;font-size:12px;color:#6B6B70;padding-top:2px">' +
+    '<span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:5px;background:#2F7D4F"></span>Done</span>' +
+    '<span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:5px;background:#D6E6EE"></span>Rest day</span>' +
+    '<span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:5px;border:2px solid #E8743B"></span>Today</span></div>';
+  document.getElementById('week').innerHTML = html;
+})();
+</script>
+</body>
+</html>
