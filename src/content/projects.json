@@ -7,6 +7,12 @@
       "year": "2026",
       "cover": "/media/mahindra/cover.jpeg",
       "logo": "/media/mahindra/logo.png",
+      "study": {
+        "label": "UX/UI Study",
+        "kind": "UX/UI study",
+        "title": "Designing one cockpit for the trail and the traffic jam",
+        "src": "/mahindra/ux-study.html"
+      },
       "overview": "Working with Mahindra Advanced Design Europe (MADE) during my time at IAAD was a defining experience. I deeply admire their design philosophy and used their professional guidance to recreate the Mahindra Classic Reborn program. This project is a reflection of that collaboration, a tribute to Mahindra’s iconic DNA, evolved through rigorous feedback and creative exploration.",
       "top_images": [
         "/media/mahindra/image-1.jpg",

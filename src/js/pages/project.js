@@ -1,7 +1,7 @@
 /* Project (case study) page. The project is picked from the URL: /<slug>/ . Content: src/content/projects.json */
 import { $, esc, md, url, routePath } from "../utils.js";
 import { placeMedia } from "../media.js";
-import { renderFooter } from "../chrome.js";
+import { renderFooter, getLenis } from "../chrome.js";
 import { initReveals } from "../reveals.js";
 
 const kindOf = (m) => m.type || (/\.(mp4|webm|mov|m4v)$/i.test(m.src || "") ? "video" : "image");
@@ -34,7 +34,11 @@ export function renderProject(site, data) {
   const hasIntro = p.intro_title || p.intro_text || p.intro_video || p.intro_image;
   page.innerHTML =
     '<section class="p-head"><div class="p-title"><div id="logo"></div><h1>' + esc(p.title) + "</h1></div>" +
-    (p.overview ? '<div class="p-over"><small>Overview</small>' + md(p.overview) + "</div>" : "") + "</section>" +
+    (p.overview || p.study
+      ? '<div class="p-over"><small>Overview</small>' + md(p.overview || "") +
+        (p.study ? '<div class="pills p-pills"><a class="pill" href="' + esc(url(p.study.src)) + '" data-drawer>' + esc(p.study.label || "UX/UI Study") + "</a></div>" : "") +
+        "</div>"
+      : "") + "</section>" +
     ((p.top_images || []).length ? '<section class="p-top" id="top" style="--n:' + Math.min(2, p.top_images.length) + '"></section>' : "") +
     (p.about_text
       ? '<section class="about"><h2>About the project</h2><div class="body">' + md(p.about_text) + "</div></section>"
@@ -42,7 +46,10 @@ export function renderProject(site, data) {
     (hasIntro
       ? '<section class="pax">' + (p.intro_title ? "<h2>" + esc(p.intro_title) + "</h2>" : "") + md(p.intro_text) + '<div class="pax-v"></div></section>'
       : "") +
-    '<section class="shots" id="shots"></section>';
+    '<section class="shots" id="shots"></section>' +
+    (p.study
+      ? '<section class="p-study-end"><p>Want the thinking behind it?</p><div class="pills p-pills"><a class="pill" href="' + esc(url(p.study.src)) + '" data-drawer>' + esc(p.study.label || "UX/UI Study") + "</a></div></section>"
+      : "");
 
   const logo = $("#logo");
   if (p.logo) {
@@ -72,6 +79,8 @@ export function renderProject(site, data) {
     $("#shots").appendChild(fig);
   });
 
+  if (p.study) initStudyDrawer(p.study);
+
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() =>
     setTimeout(() => {
       try { initReveals(); } catch (e) { console.error(e); }
@@ -85,4 +94,50 @@ export function renderProject(site, data) {
       (next ? '<a href="' + url(next.slug + "/") + '">NEXT PROJECT →</a>' : '<a href="' + url("") + '">HOME →</a>') +
       "</div>"
   );
+}
+
+/* Optional case study ("study" in projects.json): the pill opens it in a side window that slides in
+   over the page, like scrolling a PDF inside the page (same pattern as the Steam page). */
+function initStudyDrawer(study) {
+  const src = url(study.src);
+  const d = document.createElement("div");
+  d.className = "drawer";
+  d.id = "drawer";
+  d.hidden = true;
+  d.innerHTML =
+    '<div class="dr-scrim" data-close></div>' +
+    '<aside class="dr-panel" role="dialog" aria-modal="true" aria-labelledby="drTitle">' +
+    '<header class="dr-head"><small>' + esc(study.kind || "UX/UI study") + '</small><h2 id="drTitle">' + esc(study.title || study.label || "") + "</h2>" +
+    '<span class="sp"></span><a href="' + esc(src) + '" target="_blank" rel="noopener">Open in new tab ↗</a>' +
+    '<button type="button" data-close aria-label="Close">Close ✕</button></header>' +
+    '<div class="dr-body"><div class="dr-load">LOADING…</div><iframe title="' + esc(study.kind || "UX/UI study") + '"></iframe></div></aside>';
+  document.body.appendChild(d);
+  const f = d.querySelector("iframe");
+  const theme = () => (document.documentElement.dataset.theme === "light" ? "light" : "dark");
+  let back = null, loaded = false;
+  const open = () => {
+    back = document.activeElement;
+    if (!loaded) { f.src = src + (src.includes("?") ? "&" : "?") + "embed=1&theme=" + theme(); loaded = true; }
+    else { try { f.contentWindow.postMessage({ dbaTheme: theme() }, "*"); } catch (e) { /* ignore */ } }
+    d.hidden = false;
+    document.documentElement.classList.add("dr-lock");
+    const l = getLenis(); if (l) l.stop();
+    requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add("on")));
+    setTimeout(() => d.querySelector("button[data-close]").focus(), 300);
+  };
+  const close = () => {
+    d.classList.remove("on");
+    document.documentElement.classList.remove("dr-lock");
+    const l = getLenis(); if (l) l.start();
+    setTimeout(() => { d.hidden = true; }, 600);
+    if (back) back.focus({ preventScroll: true });
+  };
+  // Capture phase, so this runs before the page-transition handler (curtain.js skips handled clicks).
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("[data-drawer]");
+    if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.button) { e.preventDefault(); open(); }
+    if (e.target.closest && e.target.closest("[data-close]")) close();
+  }, true);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !d.hidden) close(); });
+  f.addEventListener("load", () => { const l = d.querySelector(".dr-load"); if (l) l.style.display = "none"; });
 }

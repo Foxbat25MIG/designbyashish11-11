@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mahindra UX/UI Study | Ashish Kumar</title>
+<meta name="description" content="UX/UI study for the Mahindra Scorpio Classic Reborn HMI by Ashish Kumar.">
+<link rel="canonical" href="https://designbyashish.com/mahindra/ux-study.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Space+Mono&display=swap" rel="stylesheet">
+<script>
+(function(){var q=new URLSearchParams(location.search),r=document.documentElement,emb=q.has('embed');
+if(!emb){try{emb=window.self!==window.top}catch(e){emb=true}}
+if(emb)r.classList.add('embed');
+var t=q.get('theme');if(!t){try{t=localStorage.getItem('theme')}catch(e){}}
+if(t==='light')r.dataset.theme='light';
+window.addEventListener('message',function(e){if(e.data&&e.data.dbaTheme){if(e.data.dbaTheme==='light')r.dataset.theme='light';else delete r.dataset.theme}});})();
+</script>
+<style>
+:root{--bg:#000;--bg2:#0b0b0b;--fg:#ececec;--muted:#8c8c8c;--line:#2a2a2a;--pill:#101010;--pad:clamp(16px,3.4vw,48px);--font:"Space Grotesk Variable","Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Space Mono",ui-monospace,monospace}
+:root[data-theme=light]{--bg:#f2f1ee;--bg2:#e8e7e3;--fg:#0c0c0c;--muted:#6b6b6b;--line:#cfcdc8;--pill:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+::selection{background:transparent;color:#1522ff}
+html{background:var(--bg)}
+body{background:var(--bg2);color:var(--fg);font-family:var(--font);line-height:1.35;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.topbar{display:grid;grid-template-columns:1fr auto;align-items:start;padding:var(--pad);font-size:12px}
+.crumbs{display:flex;gap:10px;flex-wrap:wrap}.crumbs span{opacity:.5}.crumbs a:hover{opacity:.6}
+.topright{display:flex;gap:16px;align-items:center}
+.theme{opacity:.7;display:flex}.theme:hover{opacity:1}
+.clock{font-variant-numeric:tabular-nums;color:var(--muted)}
+.ms-hero{padding:clamp(48px,8vw,120px) var(--pad) clamp(40px,6vw,80px);display:grid;grid-template-columns:1fr 1fr;column-gap:var(--pad);align-items:end}
+.ms-hero h1{font-weight:400;font-size:clamp(28px,3.3vw,46px);letter-spacing:-.02em}
+.ms-hero p{font-size:14px;line-height:1.5;max-width:34em;color:var(--muted)}
+.pill{display:inline-block;padding:.5em 1em;border:1px solid var(--line);border-radius:6px;font-size:12px;background:var(--pill);transition:background .2s,color .2s}
+.pill:hover{background:var(--fg);color:var(--bg)}
+.ms-foot{display:flex;justify-content:space-between;font-size:12px;padding:0 var(--pad) clamp(60px,8vw,120px)}
+.ms-foot a:hover{opacity:.6}
+.embed .topbar,.embed .ms-hero,.embed .ms-foot{display:none}
+.embed .ms{padding-top:clamp(32px,5vw,64px)}
+@media(max-width:760px){.ms-hero{grid-template-columns:1fr;row-gap:16px}}
+</style>
+</head>
+<body class="project">
+<header class="topbar">
+  <nav class="crumbs"><a href="/">Home</a><span>↳</span><a href="/#works">Works</a><span>↳</span><a href="/mahindra/">Mahindra</a><span>↳</span><b>UX/UI Study</b></nav>
+  <div class="topright"><button id="themeBtn" class="theme" aria-label="Toggle light and dark mode"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7 1a6 6 0 0 0 0 12z" fill="currentColor"/></svg></button><time id="clock" class="clock"></time></div>
+</header>
+<div class="ms-hero">
+  <h1>Mahindra · UX/UI Study</h1>
+  <div><p>The thinking behind the Scorpio Classic Reborn HMI: who it is for, how the screens are organised, and how the interface changes with each drive mode.</p>
+  <p style="margin-top:16px"><a class="pill" href="/mahindra/">← Back to the project</a></p></div>
+</div>
+<main>
+<style>
+.ms{--ms-red:#e5352b;--ms-green:#3ddc6a;--ms-lilac:#d9d3ea;--ms-pax:#7b5cc7;padding:0 var(--pad) clamp(80px,12vw,180px);font-size:14px;line-height:1.5;color:var(--fg)}
+.ms *{box-sizing:border-box}
+.ms-label{display:block;font:400 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.ms-label b{color:var(--fg);font-weight:400;margin-right:.8em}
+.ms-intro{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--pad);align-items:start;padding-bottom:clamp(60px,8vw,120px);border-bottom:1px solid var(--line)}
+.ms h2{font-weight:400;font-size:clamp(26px,3vw,44px);letter-spacing:-.02em;line-height:1.1;max-width:13em}
+.ms h3{font-weight:400;font-size:clamp(20px,2vw,28px);letter-spacing:-.01em;line-height:1.15;margin-bottom:14px}
+.ms p{max-width:34em}
+.ms p+p{margin-top:1em}
+.ms-blk{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--pad);padding:clamp(60px,8vw,120px) 0 0}
+.ms-full{grid-column:1/-1;margin-top:clamp(28px,4vw,48px)}
+.ms-muted{color:var(--muted)}
+/* stats */
+.ms-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--pad);margin-top:clamp(40px,5vw,64px)}
+.ms-stat{border-top:1px solid var(--line);padding-top:14px}
+.ms-stat strong{display:block;font-weight:500;font-size:clamp(34px,4.4vw,64px);letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.ms-stat span{display:block;font-size:12px;color:var(--muted);margin-top:10px;max-width:18em}
+/* personas */
+.ms-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--pad)}
+.ms-card{border:1px solid var(--line);background:var(--pill);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.ms-card h4{font-weight:400;font-size:20px;letter-spacing:-.01em}
+.ms-card dl{display:grid;gap:12px;font-size:13px}
+.ms-card dt{font:10px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:4px}
+.ms-card dd{margin:0}
+.ms-note{font:11px/1.5 var(--mono);color:var(--muted);margin-top:14px}
+
+/* journey */
+.ms-blk>*{min-width:0}
+.ms-jwrap{overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity;border:1px solid var(--line);border-radius:10px;background:var(--pill)}
+.ms-jwrap:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.ms-jgrid{display:grid;grid-template-columns:120px repeat(7,minmax(150px,1fr));min-width:1180px}
+.ms-jgrid>div{padding:14px 14px;border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.45}
+.ms-jl{font:10px/1.4 var(--mono)!important;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);position:sticky;left:0;background:var(--pill);z-index:1;border-right:1px solid var(--line)}
+.ms-jc{scroll-snap-align:start;display:flex;flex-direction:column;gap:6px}
+.ms-jc b{font-weight:500;font-size:15px;letter-spacing:-.01em}
+.ms-jn{font:10px var(--mono);color:var(--muted)}
+.ms-jm{align-self:flex-start;font:10px/1 var(--mono);letter-spacing:.04em;border:1px solid var(--line);border-radius:999px;padding:5px 8px;color:var(--fg)}
+.ms-jq{font-style:italic}
+.ms-jf{font-size:13px!important}
+.ms-jp{color:var(--muted)}
+.ms-jr{border-bottom:0!important}
+.ms-jgrid>.ms-jl:nth-last-child(8){border-bottom:0}
+.ms-jchart{grid-column:2/-1;padding:10px 0!important;height:150px}
+.ms-jchart svg{width:100%;height:100%;display:block;overflow:visible}
+.ms-jchart .ax{stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
+.ms-jchart .att{fill:none;stroke:#e5352b;stroke-width:2;vector-effect:non-scaling-stroke}
+.ms-jchart .den{fill:none;stroke:var(--fg);stroke-width:1.5;stroke-dasharray:5 5;vector-effect:non-scaling-stroke}
+.ms-jchart .datt{fill:#e5352b}.ms-jchart .dden{fill:var(--fg)}
+.ms-jleg{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;font-size:12px;color:var(--muted);align-items:center}
+.ms-jleg i{display:inline-block;width:22px;height:0;vertical-align:middle;margin-right:8px;border-top:2px solid #e5352b}
+.ms-jleg i.d{border-top:1.5px dashed var(--fg)}
+.ms-jhint{margin-left:auto;font:10px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+/* architecture */
+.ms-arch{display:grid;grid-template-columns:150px 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ms-arch>div{padding:18px 20px;border-bottom:1px solid var(--line)}
+.ms-arch>div:nth-last-child(-n+2){border-bottom:0}
+.ms-arch .ms-ax{font:10px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:6px}
+.ms-arch .ms-ax i{display:block;height:4px;border-radius:2px;background:var(--fg)}
+.ms-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ms-chip{border:1px solid var(--line);border-radius:8px;padding:10px 14px;background:var(--bg);min-width:min(100%,220px);flex:1}
+.ms-chip b{display:block;font-weight:500;font-size:15px}
+.ms-chip small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.ms-chip.pax{border-color:var(--ms-pax);background:linear-gradient(90deg,rgba(123,92,199,.18),transparent)}
+/* panoramic strip wireframe */
+.ms-strip-wrap{overflow-x:auto;padding-bottom:6px}
+.ms-strip{min-width:760px;aspect-ratio:8.6/1;border-radius:14px;border:1.5px solid var(--fg);display:grid;grid-template-columns:24% 1fr 27%;overflow:hidden;background:linear-gradient(180deg,rgba(123,92,199,.16),rgba(123,92,199,.04))}
+.ms-z{position:relative;display:flex;align-items:center;justify-content:center;border-right:1px dashed var(--line);padding:0 16px}
+.ms-z:last-child{border-right:0;justify-content:flex-end}
+.ms-z .ms-tag{position:absolute;top:8px;left:10px;font:10px/1 var(--mono);letter-spacing:.06em;color:var(--muted)}
+.ms-car{width:62%;height:42%;border:1.5px solid var(--fg);border-radius:6px 10px 4px 4px;position:relative}
+.ms-car:before,.ms-car:after{content:"";position:absolute;bottom:-9px;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--fg);background:var(--bg2)}
+.ms-car:before{left:14%}.ms-car:after{right:14%}
+.ms-ctx{display:flex;gap:10px;align-items:center}
+.ms-ctx span{display:block;border:1px solid var(--line);border-radius:6px;padding:8px 12px;font:11px var(--mono);color:var(--muted);background:var(--bg)}
+.ms-ctx span.p{color:var(--fg);border-color:var(--ms-pax)}
+.ms-speed{display:flex;align-items:center;gap:12px;height:100%}
+.ms-speed svg{height:78%;width:auto}
+.ms-speed strong{font-weight:500;font-size:clamp(30px,3.2vw,46px);letter-spacing:-.04em;line-height:1}
+.ms-speed small{display:block;font:10px var(--mono);letter-spacing:.3em;color:var(--muted);margin-top:4px}
+.ms-zones{display:grid;grid-template-columns:24% 1fr 27%;min-width:760px;gap:0;margin-top:18px}
+.ms-zones div{padding-right:18px;font-size:12px}
+.ms-zones b{display:block;font-weight:500;font-size:13px;margin-bottom:4px}
+.ms-zones div{color:var(--muted)}
+.ms-zones div b{color:var(--fg)}
+/* mode table */
+.ms-modes{width:100%;border-collapse:collapse;font-size:13px}
+.ms-modes th{font:10px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;font-weight:400;padding:0 14px 12px 0;border-bottom:1px solid var(--line)}
+.ms-modes td{padding:16px 14px 16px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.ms-modes td:first-child{font-size:16px;white-space:nowrap}
+.ms-meter{display:inline-flex;gap:3px;vertical-align:middle}
+.ms-meter i{width:14px;height:6px;border-radius:2px;background:var(--line)}
+.ms-meter i.on{background:var(--fg)}
+.ms-tablewrap{overflow-x:auto}
+.ms-tablewrap table{min-width:720px}
+/* density chart */
+.ms-chart{border:1px solid var(--line);border-radius:10px;padding:18px 18px 10px;background:var(--pill)}
+.ms-chart svg{width:100%;height:auto;display:block}
+.ms-chart text{font-family:var(--mono);font-size:11px;fill:var(--muted)}
+.ms-chart .lbl{font-family:var(--font);font-size:13px;fill:var(--fg)}
+/* tokens */
+.ms-swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.ms-sw{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--pill)}
+.ms-sw i{display:block;aspect-ratio:1.4/1}
+.ms-sw div{padding:10px 12px;font-size:12px}
+.ms-sw code{display:block;font:11px var(--mono);color:var(--muted);margin-top:2px}
+.ms-type{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--pad);margin-top:var(--pad)}
+.ms-type div{border-top:1px solid var(--line);padding-top:14px}
+.ms-type .big{font-weight:500;font-size:clamp(48px,6vw,88px);letter-spacing:-.05em;line-height:.95}
+.ms-type .mono{font:400 clamp(20px,2.2vw,30px)/1.1 var(--mono)}
+.ms-type .ui{font-size:clamp(18px,1.8vw,24px);letter-spacing:-.01em}
+.ms-type small{display:block;font-size:12px;color:var(--muted);margin-top:10px}
+/* evaluation */
+.ms-eval{display:grid;grid-template-columns:1fr 1fr;gap:var(--pad)}
+.ms-eval ol{list-style:none;counter-reset:e;display:grid;gap:0}
+.ms-eval li{counter-increment:e;display:grid;grid-template-columns:34px 1fr;gap:4px 10px;padding:16px 0;border-top:1px solid var(--line);font-size:13px}
+.ms-eval li:before{content:counter(e,decimal-leading-zero);font:11px/1.9 var(--mono);color:var(--muted)}
+.ms-eval li b{font-weight:500;font-size:14px;display:block;margin-bottom:2px}
+.ms-eval li em{font-style:normal;font:10px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);display:inline-block;margin-top:8px}
+.ms-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.ms-close{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--pad);padding-top:clamp(60px,8vw,120px)}
+.ms-close blockquote{font-size:clamp(22px,2.4vw,34px);line-height:1.2;letter-spacing:-.02em;max-width:18em;margin:0}
+@media(max-width:760px){
+  .ms-intro,.ms-blk,.ms-close,.ms-eval{grid-template-columns:1fr;row-gap:24px}
+  .ms-stats{grid-template-columns:1fr 1fr}
+  .ms-cards{grid-template-columns:1fr}
+  .ms-swatches{grid-template-columns:repeat(3,1fr)}
+  .ms-type{grid-template-columns:1fr}
+  .ms-arch{grid-template-columns:1fr}
+  .ms-arch .ms-ax{border-right:0;border-bottom:1px solid var(--line)!important;flex-direction:row;align-items:center}
+  .ms-arch .ms-ax i{width:40px}
+}
+</style>
+
+<section class="ms" id="ux-study" aria-labelledby="ms-title">
+
+  <!-- 00 — Intro -->
+  <div class="ms-intro">
+    <div>
+      <span class="ms-label">UX / UI Study</span>
+      <h2 id="ms-title">Designing one cockpit for the trail and the traffic jam</h2>
+    </div>
+    <div>
+      <span class="ms-label">The challenge</span>
+      <p>The Scorpio Classic Reborn asks a single interface to serve two very different moments: rough off-road driving where the driver can spare almost no attention, and slow everyday use where there is time for media, navigation and the assistant.</p>
+      <p>Instead of one fixed screen that tries to show everything, I designed a system that changes how much it says, and where it says it, based on what the drive asks of the driver.</p>
+    </div>
+    <div class="ms-stats ms-full" style="grid-column:1/-1">
+      <div class="ms-stat"><strong>2&thinsp;s</strong><span>Max length of a single glance away from the road per NHTSA visual-manual guidelines</span></div>
+      <div class="ms-stat"><strong>12&thinsp;s</strong><span>Max total eyes-off-road time for any one task</span></div>
+      <div class="ms-stat"><strong>3</strong><span>Display surfaces, one voice assistant (PAX) across all of them</span></div>
+      <div class="ms-stat"><strong>5</strong><span>Drive modes, each with its own information density</span></div>
+    </div>
+  </div>
+
+  <!-- 01 — Users -->
+  <div class="ms-blk">
+    <div class="ms-side">
+      <span class="ms-label"><b>01</b>Who it's for</span>
+      <h3>Three people, three different attention budgets</h3>
+    </div>
+    <div>
+      <p>I worked from three proto-personas built around the vehicle's intended use. They are design assumptions, not research findings, but they made each decision answerable: <em>who is this for, and how much attention do they have right now?</em></p>
+    </div>
+    <div class="ms-cards ms-full">
+      <article class="ms-card">
+        <span class="ms-label" style="margin:0">Persona A</span>
+        <h4>The Trail Driver</h4>
+        <dl>
+          <div><dt>Context</dt><dd>Weekend off-roading. Uneven terrain, gloves, vibration, bright sun or full dark.</dd></div>
+          <div><dt>Needs</dt><dd>Speed, gear and vehicle state readable in a split-second glance. No hunting for controls.</dd></div>
+          <div><dt>Design response</dt><dd>Off-Road mode strips the screen to essentials; key controls live on the steering yoke and in voice.</dd></div>
+        </dl>
+      </article>
+      <article class="ms-card">
+        <span class="ms-label" style="margin:0">Persona B</span>
+        <h4>The City Commuter</h4>
+        <dl>
+          <div><dt>Context</dt><dd>Daily traffic, stop-and-go, long stretches on assisted driving.</dd></div>
+          <div><dt>Needs</dt><dd>Media, calendar and navigation without digging, plus confidence in what the car is doing on its own.</dd></div>
+          <div><dt>Design response</dt><dd>Comfort and Autopilot modes open the centre of the display to PAX, media and a live scene of the traffic around the car.</dd></div>
+        </dl>
+      </article>
+      <article class="ms-card">
+        <span class="ms-label" style="margin:0">Persona C</span>
+        <h4>The Co-pilot</h4>
+        <dl>
+          <div><dt>Context</dt><dd>Front passenger who wants to help: climate, music, route changes.</dd></div>
+          <div><dt>Needs</dt><dd>A reachable surface that doesn't pull the driver's eyes.</dd></div>
+          <div><dt>Design response</dt><dd>The centre console takes deep, touch-heavy tasks, with climate pinned to a persistent bottom bar.</dd></div>
+        </dl>
+      </article>
+    </div>
+  </div>
+
+
+  <!-- 02 — Journey -->
+  <div class="ms-blk">
+    <div>
+      <span class="ms-label"><b>02</b>User journey</span>
+      <h3>One trip, from the city to the trail and home again</h3>
+    </div>
+    <div>
+      <p>I followed the Trail Driver through a full weekend trip to test the system against real moments, not just screens. At each stage I asked what they are doing, what they are thinking, what could go wrong, and which mode and surface should take over.</p>
+      <p>The pattern that came out drives the whole design: when the drive needs more attention, the screen needs to show less.</p>
+    </div>
+    <div class="ms-full">
+      <div class="ms-jwrap" tabindex="0" aria-label="User journey map, scroll sideways">
+        <div class="ms-jgrid">
+          <div class="ms-jl ms-jtop">Stage</div><div class="ms-jc"><span class="ms-jn">01</span><b>Start-up</b><span class="ms-jm">Opening</span></div><div class="ms-jc"><span class="ms-jn">02</span><b>City traffic</b><span class="ms-jm">Comfort</span></div><div class="ms-jc"><span class="ms-jn">03</span><b>Highway</b><span class="ms-jm">Autopilot</span></div><div class="ms-jc"><span class="ms-jn">04</span><b>Leaving the tarmac</b><span class="ms-jm">Off-Road</span></div><div class="ms-jc"><span class="ms-jn">05</span><b>Open gravel road</b><span class="ms-jm">Sport</span></div><div class="ms-jc"><span class="ms-jn">06</span><b>Night drive home</b><span class="ms-jm">Stealth</span></div><div class="ms-jc"><span class="ms-jn">07</span><b>Arrive & park</b><span class="ms-jm">Centre console</span></div>
+          <div class="ms-jl">Doing</div><div class="ms-jd ">Gets in, buckles up, checks range and route.</div><div class="ms-jd ">Stop-and-go, music on, a message arrives.</div><div class="ms-jd ">Assisted cruise. Hands resting, eyes free for a moment.</div><div class="ms-jd ">Low speed over rocks and ruts, gloves on, the cabin shaking.</div><div class="ms-jd ">Picks up speed on a long, empty stretch.</div><div class="ms-jd ">Tired, dark roads, a screen glowing in the corner of the eye.</div><div class="ms-jd ">Parks, sets the climate, the passenger picks tomorrow's route.</div>
+          <div class="ms-jl">Thinking</div><div class="ms-jd ms-jq">“Is the car ready? Can I just go?”</div><div class="ms-jd ms-jq">“I want my music, but I'm still driving.”</div><div class="ms-jd ms-jq">“Does the car see what I see?”</div><div class="ms-jd ms-jq">“Don't make me look down. Not now.”</div><div class="ms-jd ms-jq">“Just tell me how fast I'm going.”</div><div class="ms-jd ms-jq">“The screen is too bright, it's all I can see.”</div><div class="ms-jd ms-jq">“Now I have time to set things up.”</div>
+          <div class="ms-jl">Feeling</div><div class="ms-jd ms-jf">Curious</div><div class="ms-jd ms-jf">Busy</div><div class="ms-jd ms-jf">Relaxed</div><div class="ms-jd ms-jf">Tense, focused</div><div class="ms-jd ms-jf">Thrilled</div><div class="ms-jd ms-jf">Tired</div><div class="ms-jd ms-jf">Relieved</div>
+          <div class="ms-jl">Attention vs screen</div>
+          <div class="ms-jchart">
+            <svg viewBox="0 0 700 150" preserveAspectRatio="none" aria-hidden="true">
+              <line x1="0" y1="132" x2="700" y2="132" class="ax"/>
+              <polyline points="50.0,109.2 150.0,63.6 250.0,18.0 350.0,86.4 450.0,86.4 550.0,109.2 650.0,29.4" class="den"/>
+              <polyline points="50.0,97.8 150.0,63.6 250.0,103.5 350.0,23.7 450.0,35.1 550.0,52.2 650.0,120.6" class="att"/>
+              <circle cx="50.0" cy="109.2" r="4" class="dden"/><circle cx="150.0" cy="63.6" r="4" class="dden"/><circle cx="250.0" cy="18.0" r="4" class="dden"/><circle cx="350.0" cy="86.4" r="4" class="dden"/><circle cx="450.0" cy="86.4" r="4" class="dden"/><circle cx="550.0" cy="109.2" r="4" class="dden"/><circle cx="650.0" cy="29.4" r="4" class="dden"/><circle cx="50.0" cy="97.8" r="4" class="datt"/><circle cx="150.0" cy="63.6" r="4" class="datt"/><circle cx="250.0" cy="103.5" r="4" class="datt"/><circle cx="350.0" cy="23.7" r="4" class="datt"/><circle cx="450.0" cy="35.1" r="4" class="datt"/><circle cx="550.0" cy="52.2" r="4" class="datt"/><circle cx="650.0" cy="120.6" r="4" class="datt"/>
+            </svg>
+          </div>
+          <div class="ms-jl">Pain point</div><div class="ms-jd ms-jp">Long start-up sequences delay leaving.</div><div class="ms-jd ms-jp">Reaching for the touchscreen at every red light.</div><div class="ms-jd ms-jp">Not trusting the automation enough to relax.</div><div class="ms-jd ms-jp">Almost no attention left for the screen. Small targets are impossible on rough ground.</div><div class="ms-jd ms-jp">Motion and clutter in peripheral vision at speed.</div><div class="ms-jd ms-jp">Screen glare at night pulls the eyes and tires them.</div><div class="ms-jd ms-jp">Deep settings are risky while moving.</div>
+          <div class="ms-jl">Design response</div><div class="ms-jd ms-jr">The opening sequence is short, PAX says range and route out loud, then hands over to the last-used mode.</div><div class="ms-jd ms-jr">Media sits in the context zone, the yoke rollers change track and volume, and PAX reads messages aloud.</div><div class="ms-jd ms-jr">A live scene of the surrounding traffic shows what the car is tracking. Media and calendar cards fill the free attention.</div><div class="ms-jd ms-jr">The context zone clears. Speed and gear stay large in the same place, and controls move to the yoke and voice.</div><div class="ms-jd ms-jr">Speed and the speed arc lead. Everything else steps back.</div><div class="ms-jd ms-jr">The strip retracts. A small pod shows only the next turn, speed and air quality.</div><div class="ms-jd ms-jr">Touch-heavy tasks live on the centre console and are meant for parked or passenger use.</div>
+        </div>
+      </div>
+      <div class="ms-jleg"><span><i class="a"></i>Attention the drive demands</span><span><i class="d"></i>How much the screen shows</span><span class="ms-jhint">Scroll sideways →</span></div>
+      <p class="ms-note">A scenario built from the personas, not observed research. Curve values show design intent.</p>
+    </div>
+  </div>
+
+  <!-- 03 — Architecture -->
+  <div class="ms-blk">
+    <div class="ms-side">
+      <span class="ms-label"><b>03</b>System architecture</span>
+      <h3>Every surface is placed by how much it costs to look at</h3>
+    </div>
+    <div>
+      <p>I sorted every piece of information by glance cost: how far the eyes travel from the road to reach it. Critical driving data sits closest to the line of sight. Anything that needs reading or touching moves down to the console. PAX runs across all three surfaces so most tasks never need a glance at all.</p>
+    </div>
+    <div class="ms-arch ms-full" role="table" aria-label="Surfaces ordered by glance cost">
+      <div class="ms-ax" role="rowheader">Eyes on road<i style="width:20%"></i></div>
+      <div class="ms-row" role="cell">
+        <div class="ms-chip"><b>Stealth pod</b><small>Next turn · speed · air quality. Nothing else.</small></div>
+        <div class="ms-chip"><b>Steering yoke controls</b><small>Physical rollers for volume, scroll and mode, usable by feel.</small></div>
+      </div>
+      <div class="ms-ax" role="rowheader">Quick glance<i style="width:50%"></i></div>
+      <div class="ms-row" role="cell">
+        <div class="ms-chip"><b>Panoramic display</b><small>Full-width strip: vehicle state · context · speed &amp; gear. Re-themes per drive mode.</small></div>
+      </div>
+      <div class="ms-ax" role="rowheader">Dwell / touch<i style="width:100%"></i></div>
+      <div class="ms-row" role="cell">
+        <div class="ms-chip"><b>Centre console</b><small>Vehicle view, comfort settings, quick toggles, persistent climate bar. Best for the passenger or when parked.</small></div>
+      </div>
+      <div class="ms-ax" role="rowheader">Zero glance</div>
+      <div class="ms-row" role="cell">
+        <div class="ms-chip pax"><b>PAX voice assistant</b><small>Spans every surface. Takes requests, confirms them out loud and shows a short visual echo on the panoramic display.</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 — Panoramic display -->
+  <div class="ms-blk">
+    <div class="ms-side">
+      <span class="ms-label"><b>04</b>Panoramic display</span>
+      <h3>Three fixed zones that never move</h3>
+    </div>
+    <div>
+      <p>The display is a very wide, very short strip, so I split it into three zones with fixed roles. The backgrounds, imagery and colour change with each mode. The zones stay where they are, so the driver's eyes go to the same place for speed every time.</p>
+      <p>The vehicle is right-hand drive, so the drive zone sits on the right, closest to the driver's line of sight behind the yoke.</p>
+    </div>
+    <div class="ms-full">
+      <div class="ms-strip-wrap">
+        <div class="ms-strip" aria-hidden="true">
+          <div class="ms-z"><span class="ms-tag">A · VEHICLE</span><div class="ms-car"></div></div>
+          <div class="ms-z"><span class="ms-tag">B · CONTEXT</span><div class="ms-ctx"><span class="p">PAX</span><span>Media</span><span>Nav / ADAS scene</span></div></div>
+          <div class="ms-z"><span class="ms-tag">C · DRIVE</span>
+            <div class="ms-speed">
+              <div><strong>56</strong><small>P R N D</small></div>
+              <svg viewBox="0 0 60 80" fill="none"><path d="M4 6 H40 Q50 6 52 16 L56 74" stroke="var(--line)" stroke-width="5" stroke-linecap="round"/><path d="M4 6 H40 Q50 6 52 16 L54 40" stroke="var(--ms-green)" stroke-width="5" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="ms-zones">
+          <div><b>A · Vehicle state</b>Live 3D model of the Scorpio. Shows the car in its setting: sky, track, terrain.</div>
+          <div><b>B · Context</b>The flexible zone. Holds PAX, media and cards when attention is free; shows the assisted-driving scene in Autopilot; empties out in Sport.</div>
+          <div><b>C · Drive</b>Speed, gear and a speed arc that shifts from green to red as you go faster. Same position and size in every mode.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 — Modes -->
+  <div class="ms-blk">
+    <div class="ms-side">
+      <span class="ms-label"><b>05</b>Mode system</span>
+      <h3>Information density follows driver workload</h3>
+    </div>
+    <div>
+      <p>The core rule of the system: the more the drive asks of the driver, the less the screen says. Autopilot can show cards, media and a calendar because the car is doing the work. Sport and Off-Road clear the context zone. Stealth retracts the display and leaves only a small pod.</p>
+      <div class="ms-chart" style="margin-top:28px">
+        <svg viewBox="0 0 520 300" role="img" aria-label="Design intent map: driver workload versus information density for each mode">
+          <line x1="50" y1="260" x2="500" y2="260" stroke="var(--line)"/>
+          <line x1="50" y1="20" x2="50" y2="260" stroke="var(--line)"/>
+          <line x1="70" y1="40" x2="480" y2="240" stroke="var(--line)" stroke-dasharray="4 5"/>
+          <text x="500" y="282" text-anchor="end">DRIVER WORKLOAD →</text>
+          <text x="40" y="22" text-anchor="end" transform="rotate(-90 40 22)" dx="-2">INFO DENSITY →</text>
+          <g><circle cx="95" cy="55" r="7" fill="var(--ms-pax)"/><text class="lbl" x="110" y="59">Autopilot</text></g>
+          <g><circle cx="215" cy="110" r="7" fill="var(--fg)"/><text class="lbl" x="230" y="114">Comfort</text></g>
+          <g><circle cx="350" cy="175" r="7" fill="var(--fg)"/><text class="lbl" x="365" y="179">Off-Road</text></g>
+          <g><circle cx="420" cy="205" r="7" fill="var(--ms-red)"/><text class="lbl" x="435" y="209">Sport</text></g>
+          <g><line x1="80" y1="245" x2="300" y2="245" stroke="var(--fg)" stroke-width="1" stroke-dasharray="2 4" opacity=".5"/><circle cx="80" cy="245" r="7" fill="none" stroke="var(--fg)" stroke-width="1.5"/><text class="lbl" x="95" y="235">Stealth</text><text x="150" y="235">· any workload, driver's choice</text></g>
+        </svg>
+        <p class="ms-note">A map of design intent, not measured data.</p>
+      </div>
+    </div>
+    <div class="ms-full ms-tablewrap">
+      <table class="ms-modes">
+        <thead><tr><th>Mode</th><th>When</th><th>What leads</th><th>Atmosphere</th><th>Density</th></tr></thead>
+        <tbody>
+          <tr><td>Opening</td><td>Start-up</td><td>Brand moment and PAX greeting, then a handover into the last-used mode</td><td>Lilac light sweep across the strip</td><td><span class="ms-meter"><i class="on"></i><i></i><i></i><i></i><i></i></span></td></tr>
+          <tr><td>Comfort</td><td>Everyday driving</td><td>Vehicle, now-playing media, speed</td><td>Soft lilac sky, calm and bright</td><td><span class="ms-meter"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></td></tr>
+          <tr><td>Sport</td><td>Spirited driving</td><td>Speed and speed arc; context zone cleared</td><td>Dark, motion-streak light trails</td><td><span class="ms-meter"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></td></tr>
+          <tr><td>Off-Road</td><td>Trails and low-speed terrain</td><td>Vehicle model in its terrain, speed and gear</td><td>Warm desert-dusk landscape</td><td><span class="ms-meter"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></td></tr>
+          <tr><td>Autopilot</td><td>Assisted highway and city driving</td><td>Live scene of surrounding traffic, PAX, media and calendar cards</td><td>Cool, light, almost architectural</td><td><span class="ms-meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr>
+          <tr><td>Stealth</td><td>Night drives or when the driver wants zero distraction</td><td>Strip retracts; pod shows next turn, speed, AQI</td><td>Black, monospace, nothing moving</td><td><span class="ms-meter"><i class="on"></i><i></i><i></i><i></i><i></i></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 06 — Visual language -->
+  <div class="ms-blk">
+    <div class="ms-side">
+      <span class="ms-label"><b>06</b>Visual language</span>
+      <h3>Light base, a single strong accent, colour used only when it means something</h3>
+    </div>
+    <div>
+      <p>A pale lilac base keeps the interface readable in daylight and soft at night. Colour is held back on purpose: red appears only for active states and warnings, and green only on the speed arc. That way, a coloured element always means something.</p>
+    </div>
+    <div class="ms-full">
+      <div class="ms-swatches">
+        <div class="ms-sw"><i style="background:#d9d3ea"></i><div>Lilac mist<code>#D9D3EA · base</code></div></div>
+        <div class="ms-sw"><i style="background:#7b5cc7"></i><div>PAX violet<code>#7B5CC7 · assistant</code></div></div>
+        <div class="ms-sw"><i style="background:#2b2a2e"></i><div>Graphite<code>#2B2A2E · hardware</code></div></div>
+        <div class="ms-sw"><i style="background:#f4f3f7"></i><div>Paper<code>#F4F3F7 · data</code></div></div>
+        <div class="ms-sw"><i style="background:#e5352b"></i><div>Signal red<code>#E5352B · active / alert</code></div></div>
+        <div class="ms-sw"><i style="background:#3ddc6a"></i><div>Go green<code>#3DDC6A · speed arc</code></div></div>
+      </div>
+      <p class="ms-note">Colours are approximate, sampled from the final renders.</p>
+      <div class="ms-type">
+        <div><div class="big">81</div><small>Display numerals: wide, geometric, high-contrast. Read in one glance.</small></div>
+        <div><div class="mono">→ 0.4 m&nbsp;&nbsp;40 AQI</div><small>Monospace for the Stealth pod: fixed-width figures stay put as they change.</small></div>
+        <div><div class="ui">Comfort · 21° · Media</div><small>UI text and labels: short words, sentence case, outlined icons at one stroke weight.</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 07 — Evaluation -->
+  <div class="ms-blk">
+    <div class="ms-side">
+      <span class="ms-label"><b>07</b>Evaluation</span>
+      <h3>What works, and what I'd change next</h3>
+    </div>
+    <div>
+      <p>I reviewed the final design against the NHTSA visual-manual distraction guidelines and Apple's Human Interface Guidelines for touch targets and contrast. Some decisions held up well; others point to the next iteration.</p>
+    </div>
+    <div class="ms-eval ms-full">
+      <div>
+        <span class="ms-label"><span class="ms-dot" style="background:var(--ms-green)"></span>Holds up</span>
+        <ol>
+          <li><div><b>Drive zone never moves</b>Speed, gear and the speed arc keep the same position and size in every mode, so the glance target stays the same.<br><em>Consistency · glance time</em></div></li>
+          <li><div><b>Density drops as workload rises</b>Sport and Off-Road clear the context zone, so there is less to scan when the driver is busiest.<br><em>NHTSA · eyes-off-road</em></div></li>
+          <li><div><b>Stealth as a real option</b>A mode that removes nearly everything treats focus as a feature, not a fallback.<br><em>Driver control</em></div></li>
+          <li><div><b>Physical controls on the yoke</b>Rollers can be found by feel, so common adjustments need no glance at all.<br><em>Eyes on road</em></div></li>
+        </ol>
+      </div>
+      <div>
+        <span class="ms-label"><span class="ms-dot" style="background:var(--ms-red)"></span>Next iteration</span>
+        <ol>
+          <li><div><b>Bigger console touch targets</b>The top status chips and the bottom climate bar are compact. Climate is the most-used control on the move, so its targets should reach at least 44&thinsp;pt.<br><em>Apple HIG · hit targets</em></div></li>
+          <li><div><b>A scrim behind the drive zone</b>White numerals over bright sky imagery (Comfort) can lose contrast. A soft gradient behind zone C would keep text at a 4.5:1 ratio or better against any background.<br><em>Apple HIG · contrast</em></div></li>
+          <li><div><b>Calmer backgrounds while moving</b>Animated photographic skies add atmosphere but also movement in the driver's peripheral vision. Slow or freeze them above walking speed, and respect a reduce-motion setting.<br><em>Peripheral distraction</em></div></li>
+          <li><div><b>Make mode changes clear</b>A full re-theme is a big visual event. Add a short PAX confirmation and a fixed mode label in zone C so the change is never a surprise.<br><em>Visibility of system status</em></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- 08 — Takeaway -->
+  <div class="ms-close">
+    <div><span class="ms-label"><b>08</b>Takeaway</span></div>
+    <div>
+      <blockquote>The best screen for a rough trail isn't a smaller version of the city screen. It's a screen that knows when to stay quiet.</blockquote>
+      <p class="ms-muted" style="margin-top:20px">Working through this with MADE's feedback changed how I approach automotive HMI. I now start with the driver's attention budget and design the screen around it.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<div class="ms-foot"><a href="/mahindra/">← BACK TO MAHINDRA</a><a href="#ux-study">BACK TO TOP ↑</a></div>
+<script>
+{
+const r=document.documentElement;
+document.getElementById('themeBtn').addEventListener('click',()=>{const l=r.dataset.theme!=='light';if(l)r.dataset.theme='light';else delete r.dataset.theme;try{localStorage.setItem('theme',l?'light':'dark')}catch(e){}});
+const c=document.getElementById('clock');const t=()=>{c.textContent=new Date().toLocaleTimeString('en-GB')};t();setInterval(t,1000);
+}
+</script>
+</body>
+</html>
