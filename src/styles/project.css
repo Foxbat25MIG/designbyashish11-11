@@ -60,3 +60,28 @@ html.js body.project .contact .pills a{opacity:0;transform:translateY(10px);tran
 html.js body.project .contact .pills a.is-in{opacity:1;transform:none}
 body.project .shot,body.project .p-top,body.project .pax-v{position:relative}
 body.project .dim{position:absolute;z-index:3;font:400 11px/1 var(--mono);letter-spacing:.02em;color:var(--muted);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .25s}
+
+/* Case-study pill under the overview + slide-in side window (see initStudyDrawer in project.js) */
+.p-pills{display:flex;gap:8px;margin-top:18px}
+.p-pills .pill{background:var(--pill)}
+.p-study-end{display:flex;flex-direction:column;align-items:center;gap:0;text-align:center;padding:clamp(60px,8vw,120px) var(--pad) 0;font-size:14px;color:var(--muted)}
+.p-study-end .p-pills{justify-content:center;margin-top:14px}
+.p-study-end .pill{color:var(--fg)}
+.drawer{position:fixed;inset:0;z-index:100}
+.drawer[hidden]{display:none}
+.dr-scrim{position:absolute;inset:0;background:rgba(0,0,0,.55);opacity:0;transition:opacity .4s}
+.dr-panel{position:absolute;top:0;right:0;bottom:0;width:min(1180px,94vw);display:flex;flex-direction:column;background:var(--bg2);border-left:1px solid var(--line);box-shadow:-30px 0 80px rgba(0,0,0,.45);transform:translateX(102%);transition:transform .6s cubic-bezier(.2,.9,.25,1)}
+.drawer.on .dr-scrim{opacity:1}
+.drawer.on .dr-panel{transform:none}
+.dr-head{display:flex;align-items:center;gap:16px;padding:14px 18px 14px 24px;border-bottom:1px solid var(--line);color:var(--fg)}
+.dr-head small{font:400 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#e5352b;white-space:nowrap}
+.dr-head h2{margin:0;font-weight:400;font-size:18px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.dr-head .sp{flex:1}
+.dr-head a,.dr-head button{display:inline-flex;align-items:center;height:32px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--pill);color:var(--fg);font-size:12px;white-space:nowrap;transition:background .2s,color .2s}
+.dr-head a:hover,.dr-head button:hover{background:var(--fg);color:var(--bg)}
+.dr-body{position:relative;flex:1}
+.dr-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg2)}
+.dr-load{position:absolute;inset:0;display:grid;place-items:center;font:400 10px var(--mono);letter-spacing:.1em;color:var(--muted)}
+html.dr-lock,html.dr-lock body{overflow:hidden}
+@media (max-width:760px){.dr-panel{width:100vw}.dr-head{gap:8px;padding:10px 12px}.dr-head h2,.dr-head a{display:none}}
+@media (prefers-reduced-motion:reduce){.dr-panel,.dr-scrim{transition:none}}

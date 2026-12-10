@@ -65,6 +65,7 @@ if (data) {
     (p.top_images || []).forEach((m) => checkFile(m, label + " top_images"));
     checkFile(p.intro_video, label + " intro_video");
     checkFile(p.intro_image, label + " intro_image");
+    if (p.study) checkFile(p.study.src, label + " study");
     (p.media || []).forEach((m) => checkFile(m.src, label + " media"));
   });
 }
