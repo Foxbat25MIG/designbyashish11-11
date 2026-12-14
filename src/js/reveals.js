@@ -168,7 +168,9 @@ export function initReveals() {
     $$(".back-next a").forEach((a, i) => queue(a, () => typeIn(a, 0.1 + i * 0.15)));
   }
   /* footer */
-  queue($(".contact > span"), () => typeIn($(".contact > span"), 0.1));
+  queue($(".contact .c-head"), () => typeIn($(".contact .c-head"), 0.1));
+  const cvl = $(".contact .cv-link");
+  if (cvl) queue(cvl, () => cvl.classList.add("is-in"));
   $$(".contact .pills a").forEach((a, i) =>
     queue(a, () => {
       a.classList.add("is-in");

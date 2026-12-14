@@ -47,7 +47,7 @@ body.home{
 .home .foot .art{max-width:none;margin:0;aspect-ratio:16/9;background:none}
 .home .foot .art>img{object-fit:contain}
 .home .contact{font-size:var(--small);column-gap:var(--gap);padding-top:1vw}
-.home .contact>span{text-transform:uppercase}
+.home .contact .c-head{text-transform:uppercase}
 /* centred under the artwork, between its two vertical lines (the art's centre sits ~0.4vw right of the page centre) */
 .home .contact .pills{justify-self:center;gap:.35em;position:relative;left:.4vw}
 .home .contact .pills a{padding-left:.6em;padding-right:.6em}
@@ -78,7 +78,7 @@ html.js body.home #roleText:not(.is-ready):not(.is-done),
 html.js body.home #worksYears:not(.is-ready):not(.is-done),
 html.js body.home .meta span:not(.is-ready):not(.is-done),
 html.js body.home .exp-cols > div > *:not(.is-ready):not(.is-done),
-html.js body.home .contact > span:not(.is-ready):not(.is-done){visibility:hidden}
+html.js body.home .contact .c-head:not(.is-ready):not(.is-done){visibility:hidden}
 
 /* headings: the block (same colour as the text) */
 .ln{display:block;position:relative;width:max-content;max-width:100%}
@@ -107,5 +107,7 @@ html.js body.home .contact .pills a.is-in{opacity:1;transform:none}
 .home .strip .cell .media{position:absolute;left:0;top:0;aspect-ratio:auto}
 .rd{position:absolute;transition:opacity .25s;font-size:calc(var(--small)*.62);color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;pointer-events:none}
 @media (max-width:760px){.home .contact .pills{justify-self:start;left:0}}
-html.js body.home .cv-link{opacity:0;animation:cvIn .9s ease 1.4s forwards}
+html.js body.home .topbar .cv-link{opacity:0;animation:cvIn .9s ease 1.4s forwards}
 @keyframes cvIn{to{opacity:1}}
+html.js body.home .foot .cv-link{opacity:0;transition:opacity .9s ease .6s}
+html.js body.home .foot .cv-link.is-in{opacity:1}

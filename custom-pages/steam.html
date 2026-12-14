@@ -150,7 +150,7 @@ html.dr-lock,html.dr-lock body{overflow:hidden}
 .foot .art img{width:100%;height:100%;display:block;object-fit:contain}
 .foot .art .media{width:100%;height:100%;background:none}
 .foot .contact{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;font-size:var(--fsmall);column-gap:var(--fgap);row-gap:16px;padding-top:1vw}
-.foot .contact>span{text-transform:uppercase}
+.foot .contact .c-head{text-transform:uppercase}
 .foot .contact .pills{display:flex;justify-self:center;gap:.35em;position:relative;left:.4vw}
 .foot .contact .pill{font-size:calc(var(--fsmall)*.85);border-radius:.4em;padding:.45em .6em}
 .foot .contact time{justify-self:end}
@@ -162,6 +162,7 @@ html.dr-lock,html.dr-lock body{overflow:hidden}
 
 .frame.steam .load{color:#7E8B97}
 .sw div{color:#F2F5F7}.sw div.l{color:#07090C}
+.c-col{display:flex;flex-direction:column;align-items:flex-start;gap:.45em}.cv-link{color:var(--muted,var(--p-muted));transition:color .2s}.cv-link:hover{color:inherit;opacity:1}
 </style>
 </head>
 <body class="project">
@@ -257,7 +258,7 @@ html.dr-lock,html.dr-lock body{overflow:hidden}
 <footer class="foot">
   <!--project-nav-->
   <div class="art media"><img src="%BASE_URL%media/home/footer.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
-  <div class="contact"><span>LET'S GET IN TOUCH</span><div class="pills"><a class="pill" target="_blank" rel="noopener" href="https://www.instagram.com/oneashiish/">Instagram</a><a class="pill" target="_blank" rel="noopener" href="https://www.behance.net/ashiishkumar">Behance</a><a class="pill" target="_blank" rel="noopener" href="https://www.linkedin.com/in/oneashiish/">LinkedIn</a><a class="pill" download href="%BASE_URL%Ashish_Kumar_CV.pdf">Download CV</a></div><time id="clock2"></time></div>
+  <div class="contact"><div class="c-col"><span class="c-head">LET'S GET IN TOUCH</span><a class="cv-link" download href="%BASE_URL%Ashish_Kumar_CV.pdf">Download CV ↓</a></div><div class="pills"><a class="pill" target="_blank" rel="noopener" href="https://www.instagram.com/oneashiish/">Instagram</a><a class="pill" target="_blank" rel="noopener" href="https://www.behance.net/ashiishkumar">Behance</a><a class="pill" target="_blank" rel="noopener" href="https://www.linkedin.com/in/oneashiish/">LinkedIn</a></div><time id="clock2"></time></div>
 </footer>
 <script>
 (function () {
