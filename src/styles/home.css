@@ -32,6 +32,7 @@ body.home{
 .home .grid{gap:3.4vw var(--gap)}
 .home .card .media{aspect-ratio:16/9}
 .home .card .meta{font-size:var(--small);margin-top:.6em}
+.home .card .card-line{font-size:calc(var(--small)*.85);color:var(--muted);margin-top:.35em;line-height:1.35}
 
 /* experiences */
 .home .exp{padding:9vw var(--pad) 3vw;column-gap:var(--gap)}

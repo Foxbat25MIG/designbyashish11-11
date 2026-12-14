@@ -3,10 +3,10 @@
   "name_first": "ashish",
   "name_last": "KUMAR",
   "email": "ashish99work@gmail.com",
-  "role_line": "MULTIDISCIPLINARY DESIGNER\nBASED in Torino, Italy",
+  "role_line": "UX/UI & HMI DESIGNER\nBASED in Torino, Italy",
   "timezone": "Europe/Rome",
   "tags": [
-    "Visual Designer",
+    "UX/UI & HMI Designer",
     "Automobile Enthusiast",
     "HMI",
     "HUD"
@@ -16,7 +16,7 @@
     "/media/home/hero-2.png"
   ],
   "intro_heading": "Hi, I'm Ashish, an Indian designer that loves to experiment",
-  "intro_text": "Based in Turin, I am a **Visual Designer** specializing in automotive UX/UI and **HMI systems**.",
+  "intro_text": "Based in Turin, I am a **UX/UI & HMI Designer** specializing in automotive interfaces and **HMI systems**.",
   "works_heading": "Selected Works",
   "works_years": "2024 - 2026",
   "experiences": [
@@ -48,9 +48,11 @@
     }
   ],
   "site_url": "https://designbyashish.com",
-  "preloader_title": "ASHISH KUMAR / HMI DESIGNER",
+  "preloader_title": "ASHISH KUMAR / UX/UI & HMI DESIGNER",
   "floating_tags": false,
-  "seo_title": "Ashish Kumar, HMI Designer",
-  "seo_description": "Portfolio of Ashish Kumar, a multidisciplinary designer in Torino, Italy, specializing in automotive UX/UI, HMI and HUD systems.",
-  "og_image": "/media/home/hero-1.png"
+  "seo_title": "Ashish Kumar, UX/UI & HMI Designer",
+  "seo_description": "Portfolio of Ashish Kumar, a UX/UI & HMI designer in Torino, Italy, specializing in automotive UX/UI, HMI and HUD systems.",
+  "og_image": "/media/home/hero-1.png",
+  "cv_url": "/Ashish_Kumar_CV.pdf",
+  "cv_label": "Download CV"
 }

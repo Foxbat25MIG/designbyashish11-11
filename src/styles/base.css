@@ -121,3 +121,8 @@ html:not(.js) #curtain{display:none}
   .exp{grid-template-columns:1fr}.exp-cols{grid-column:1}
   .contact{grid-template-columns:1fr;gap:16px}.contact .pills,.contact time{justify-self:start}
 }
+
+/* Download CV button in the home top bar */
+.cv-btn{font-size:inherit;padding:.35em .8em;white-space:nowrap}
+.cv-btn[hidden]{display:none}
+@media (max-width:760px){.home .topright:has(.cv-btn:not([hidden])) .clock{display:none}}
