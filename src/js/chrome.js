@@ -52,11 +52,12 @@ export function renderFooter(site, extraHtml) {
   f.innerHTML =
     (extraHtml || "") +
     '<div class="art"></div>' +
-    '<div class="contact"><span>' + esc(site.contact_heading) + '</span><div class="pills">' +
+    '<div class="contact"><div class="c-col"><span class="c-head">' + esc(site.contact_heading) + "</span>" +
+    (site.cv_url ? '<a class="cv-link" download href="' + esc(url(site.cv_url)) + '">' + esc(site.cv_label || "Download CV") + " ↓</a>" : "") +
+    '</div><div class="pills">' +
     site.socials
       .map((s) => '<a class="pill" target="_blank" rel="noopener" href="' + esc(s.url) + '">' + esc(s.label) + "</a>")
       .join("") +
-    (site.cv_url ? '<a class="pill" download href="' + esc(url(site.cv_url)) + '">' + esc(site.cv_label || "Download CV") + "</a>" : "") +
     '</div><time id="clock2"></time></div>';
   placeMedia($(".art", f), site.footer_image, "image", "");
 }
