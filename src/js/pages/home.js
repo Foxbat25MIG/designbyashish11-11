@@ -46,6 +46,13 @@ export function renderHome(site, data) {
   email.href = "mailto:" + site.email;
   email.textContent = site.email;
   $("#roleText").innerHTML = esc(site.role_line).replace(/\n/g, "<br>");
+  // Optional "cv_url" in site.json: Download CV button in the top bar
+  const cv = $("#cvBtn");
+  if (cv && site.cv_url) {
+    cv.href = url(site.cv_url);
+    cv.textContent = (site.cv_label || "Download CV") + " ↓";
+    cv.hidden = false;
+  }
   $("#nameFirst").textContent = site.name_first;
   $("#nameLast").textContent = site.name_last;
 
@@ -88,6 +95,13 @@ export function renderHome(site, data) {
     meta.className = "meta";
     meta.innerHTML = "<span>" + esc(p.card_label || p.title) + "</span><span>" + esc(p.year) + "</span>";
     a.appendChild(meta);
+    // Optional "card_line" in projects.json: one short line under the card (what it is · tools)
+    if (p.card_line) {
+      const line = document.createElement("p");
+      line.className = "card-line";
+      line.textContent = p.card_line;
+      a.appendChild(line);
+    }
     grid.appendChild(a);
   });
 

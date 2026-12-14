@@ -1,6 +1,6 @@
 /* Page "chrome": clocks, theme toggle, smooth scrolling, footer. */
 import Lenis from "lenis";
-import { $, esc } from "./utils.js";
+import { $, esc, url } from "./utils.js";
 import { placeMedia } from "./media.js";
 
 export function startClocks(tz) {
@@ -56,6 +56,7 @@ export function renderFooter(site, extraHtml) {
     site.socials
       .map((s) => '<a class="pill" target="_blank" rel="noopener" href="' + esc(s.url) + '">' + esc(s.label) + "</a>")
       .join("") +
+    (site.cv_url ? '<a class="pill" download href="' + esc(url(site.cv_url)) + '">' + esc(site.cv_label || "Download CV") + "</a>" : "") +
     '</div><time id="clock2"></time></div>';
   placeMedia($(".art", f), site.footer_image, "image", "");
 }
