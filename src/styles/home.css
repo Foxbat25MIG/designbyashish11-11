@@ -107,3 +107,5 @@ html.js body.home .contact .pills a.is-in{opacity:1;transform:none}
 .home .strip .cell .media{position:absolute;left:0;top:0;aspect-ratio:auto}
 .rd{position:absolute;transition:opacity .25s;font-size:calc(var(--small)*.62);color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;pointer-events:none}
 @media (max-width:760px){.home .contact .pills{justify-self:start;left:0}}
+html.js body.home .cv-link{opacity:0;animation:cvIn .9s ease 1.4s forwards}
+@keyframes cvIn{to{opacity:1}}
