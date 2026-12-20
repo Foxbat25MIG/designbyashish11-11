@@ -157,20 +157,58 @@ function initStudyDrawer(study, key = "") {
   f.addEventListener("load", () => { const l = d.querySelector(".dr-load"); if (l) l.style.display = "none"; });
 }
 
-/* A live page shown in the project, e.g. an interactive prototype ("type": "embed" in projects.json).
-   The embedded page reports its own height with postMessage({dbaEmbedH}) so nothing inside it is cropped or scrolls. */
+/* A live page shown in the project ("type": "embed" in projects.json), set up like the NIO page:
+   a bar with a hint and "Open full screen", the page in a rounded frame of a fixed shape, and the page's
+   controls drawn here as site pills ("controls", "hold"), sent to the page with postMessage. */
 function placeEmbed(fig, m, title) {
+  const src = url(m.src);
+  const bar = document.createElement("div");
+  bar.className = "emb-bar";
+  bar.innerHTML = '<span class="hint">' + esc(m.hint || "Live prototype") + '</span><div class="pills"><a class="pill" href="' + esc(src) + '" target="_blank" rel="noopener">Open full screen ↗</a></div>';
   const box = document.createElement("div");
   box.className = "media embed";
+  box.style.aspectRatio = m.ratio || "16 / 9";
+  box.innerHTML = '<div class="emb-load">LOADING…</div>';
   const f = document.createElement("iframe");
   f.title = title || "Interactive prototype";
   f.loading = "lazy";
   f.allow = "fullscreen";
-  f.style.height = m.height || "min(90vh, 62vw)";
-  f.src = url(m.src) + (m.src.includes("?") ? "&" : "?") + "embed=1";
+  f.src = src + (src.includes("?") ? "&" : "?") + "embed=1";
   box.appendChild(f);
+  fig.appendChild(bar);
   fig.appendChild(box);
+  const send = (msg) => { try { f.contentWindow.postMessage(msg, "*"); } catch (e) { /* not ready */ } };
+  f.addEventListener("load", () => { box.classList.add("ready"); send({ dbaHello: 1 }); });
+  if (!(m.controls || []).length && !m.hold) return;
+  const ctl = document.createElement("div");
+  ctl.className = "emb-ctl";
+  ctl.innerHTML =
+    (m.controls || []).map((c) =>
+      '<div class="emb-grp" data-key="' + esc(c.key) + '"' + (c.lock_on ? ' data-lock="' + esc(c.lock_on) + '"' : "") + '><small>' + esc(c.label) + '</small><div class="pills">' +
+      c.options.map((o) => '<button type="button" class="pill" data-v="' + esc(String(o.value)) + '">' + esc(o.label) + "</button>").join("") +
+      "</div></div>").join("") +
+    (m.hold ? '<button type="button" class="pill emb-hold">' + esc(m.hold) + "</button>" : "");
+  fig.appendChild(ctl);
+  ctl.addEventListener("click", (e) => {
+    const b = e.target.closest(".emb-grp button");
+    if (b && !b.disabled) send({ dbaCtl: { key: b.closest(".emb-grp").dataset.key, value: b.dataset.v } });
+  });
+  const hold = ctl.querySelector(".emb-hold");
+  if (hold) {
+    const set = (on) => { hold.classList.toggle("on", on); send({ dbaHold: on }); };
+    hold.addEventListener("pointerdown", (e) => { e.preventDefault(); hold.setPointerCapture(e.pointerId); set(true); });
+    hold.addEventListener("contextmenu", (e) => e.preventDefault());
+    ["pointerup", "pointercancel", "lostpointercapture"].forEach((t) => hold.addEventListener(t, () => set(false)));
+  }
   window.addEventListener("message", (e) => {
-    if (e.source === f.contentWindow && e.data && typeof e.data.dbaEmbedH === "number") f.style.height = Math.max(200, e.data.dbaEmbedH) + "px";
+    const st = e.source === f.contentWindow && e.data && e.data.dbaState;
+    if (!st) return;
+    ctl.querySelectorAll(".emb-grp").forEach((g) => {
+      const locked = g.dataset.lock && st[g.dataset.lock];
+      g.querySelectorAll("button").forEach((b) => {
+        b.classList.toggle("on", String(st[g.dataset.key]) === b.dataset.v);
+        b.disabled = !!locked;
+      });
+    });
   });
 }

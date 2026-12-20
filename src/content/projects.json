@@ -263,7 +263,16 @@
           "type": "embed",
           "src": "/costiera/index.html",
           "caption": "Costiera",
-          "text": "A live, playable cluster: switch drive modes, dials and units, and hold to accelerate.",
+          "text": "A Ferrari Luce–inspired instrument cluster.",
+          "hint": "Live cluster · switch drive modes, dials and units, then hold to accelerate.",
+          "ratio": "16 / 9",
+          "controls": [
+            { "label": "Drive mode", "key": "mode", "options": [ { "value": 0, "label": "Range" }, { "value": 1, "label": "Tour" }, { "value": 2, "label": "Performance" } ] },
+            { "label": "Left dial", "key": "left", "lock_on": "perf", "options": [ { "value": "power", "label": "Power" }, { "value": "nav", "label": "Nav" }, { "value": "media", "label": "Media" } ] },
+            { "label": "Right dial", "key": "right", "lock_on": "perf", "options": [ { "value": "battery", "label": "Battery" }, { "value": "trip", "label": "Trip" } ] },
+            { "label": "Units", "key": "unit", "options": [ { "value": "kmh", "label": "km/h" }, { "value": "mph", "label": "mph" } ] }
+          ],
+          "hold": "Hold to accelerate",
           "study": {
             "label": "UX/UI Study",
             "kind": "UX/UI study",
