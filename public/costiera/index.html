@@ -381,7 +381,7 @@ const hold=$('hold'),setH=on=>{holding=on;hold.classList.toggle('on',on)};
 hold.addEventListener('pointerdown',e=>{e.preventDefault();hold.setPointerCapture(e.pointerId);setH(true)});hold.addEventListener('contextmenu',e=>e.preventDefault());
 ['pointerup','pointercancel','lostpointercapture'].forEach(t=>hold.addEventListener(t,()=>setH(false)));
 /* controls sent by the portfolio page when embedded */
-addEventListener('message',e=>{const d=e.data;if(!d||e.source!==window.parent)return;if(d.dbaCtl){const id={mode:'sMode',left:'sLeft',right:'sRight',unit:'sUnit'}[d.dbaCtl.key];$(id)?.querySelector(`button[data-v="${d.dbaCtl.value}"]`)?.click()}if('dbaHold' in d)setH(!!d.dbaHold);if(d.dbaHello)render(false)});
+addEventListener('message',e=>{const d=e.data;if(!d||e.source!==window.parent)return;if(d.dbaCtl){const id={mode:'sMode',left:'sLeft',right:'sRight',unit:'sUnit'}[d.dbaCtl.key];$(id)?.querySelector(`button[data-v="${d.dbaCtl.value}"]`)?.click()}if('dbaHold' in d)setH(!!d.dbaHold);if(d.dbaHello)parent.postMessage({dbaState:{mode:String(S.m),left:S.left,right:S.right,unit:S.unit,perf:perf()}},'*')});
 addEventListener('keydown',e=>{if(e.code=='Space'&&!e.repeat&&document.activeElement.tagName!='BUTTON'){e.preventDefault();setH(true)}});
 addEventListener('keyup',e=>{if(e.code=='Space')setH(false)});
 
