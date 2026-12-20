@@ -232,7 +232,7 @@ const ROUTE_KM=16.4, ROAD='M60 150 C90 140 110 175 140 170 C165 166 160 140 185 
 const saved=window.claude?.hot?.data||{};
 const S={m:1,left:'power',right:'battery',unit:'kmh',song:3,...saved};if(!(S.m>=0&&S.m<3))S.m=1;if(!LV[S.left])S.left='power';if(!RV[S.right])S.right='battery';
 let v=0,tgt=80,nextT=0,pow=0,soc=78,lap=0,laps=3,best=102.84,routeD=0,playing=true,pos=74,trip=128.4,odo=2418,driven=6120,holding=false,cons=17,tyre=[86,87,84,85],press=[2.3,2.3,2.2,2.2];
-let limT=0,batT=33,wvA=1,vinylA=0,strobeK=0,steer=0,steerV=0,gx=0,gy=0,trail=[],peak=0,env=Array(16).fill(0);
+let pRate=.35,limT=0,batT=33,wvA=1,vinylA=0,strobeK=0,steer=0,steerV=0,gx=0,gy=0,trail=[],peak=0,env=Array(16).fill(0);
 const perf=()=>S.m==2, US=()=>S.unit=='mph';
 const D=km=>US()?km*.621371:km, DU=()=>US()?'mi':'km', T=c=>US()?c*9/5+32:c, TU=()=>US()?'°F':'°C', PR=b=>US()?(b*14.5038).toFixed(0):b.toFixed(1), PU=()=>US()?'psi':'bar';
 const EFF=c=>US()?(62.137/c):c, EU=()=>US()?'mi/kWh':'kWh/100 km';
@@ -460,7 +460,9 @@ function frame(now){
       q('cRZ')?.setAttribute('stroke',mix([225,6,0],[255,255,255]))}}
   /* every mode: the tube stack swings very slowly from the top right to the top left and back (120 s a cycle, eased) */
   sweep+=dt;{const k=.5-.5*Math.cos(sweep*Math.PI*2/120),tr=`rotate(${(k*70).toFixed(3)} 500 -300)`;$('stk').setAttribute('transform',tr);$('stkP').setAttribute('transform',tr)}
-  if(perf()){pulse+=dt*(.35+Math.max(0,pow)/90)*.42;for(let i=0;i<NT;i++){const e=q('sp'+i),p=SP[i];if(!e)continue;const D=p.len*.07,ph=(pulse-i*.05+10)%1,at=p.pre-500+ph*(p.len+1000);
+  if(perf()){/* pulse speed: steady below 200 km/h, rising with speed above it, and faster again while the accelerator is held; eased so it never jumps */
+    {const tgt=.35+Math.max(0,pow)/150+(v>200?(v-200)/110*1.6:0)+(holding?.9:0);pRate+=(tgt-pRate)*Math.min(1,dt*1.2)}
+    pulse+=dt*pRate*.42;for(let i=0;i<NT;i++){const e=q('sp'+i),p=SP[i];if(!e)continue;const D=p.len*.07,ph=(pulse-i*.05+10)%1,at=p.pre-500+ph*(p.len+1000);
       e.setAttribute('stroke-dasharray',`${D.toFixed(1)} 99999`);e.setAttribute('stroke-dashoffset',(-at).toFixed(1));e.setAttribute('opacity',((.35+Math.max(0,pow)/160)*TO(i)*Math.sin(ph*Math.PI)).toFixed(3))}}
   else if(pulse){pulse=0;for(let i=0;i<NT;i++)q('sp'+i)?.setAttribute('opacity','0')}
   bgTick(dt);
