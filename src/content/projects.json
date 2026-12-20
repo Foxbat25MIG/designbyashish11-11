@@ -261,7 +261,7 @@
       "media": [
         {
           "type": "embed",
-          "src": "/costiera/index.html?v=4",
+          "src": "/costiera/index.html?v=5",
           "caption": "Costiera",
           "text": "A Ferrari Luce–inspired instrument cluster.",
           "hint": "Live cluster · switch drive modes, dials and units, then hold to accelerate.",
@@ -277,7 +277,7 @@
             "label": "UX/UI Study",
             "kind": "UX/UI study",
             "title": "Costiera: a night cluster inspired by the Ferrari Luce",
-            "src": "/costiera/ux-study.html?v=4"
+            "src": "/costiera/ux-study.html?v=5"
           }
         },
         {

@@ -221,7 +221,7 @@ text{font-family:Saira,sans-serif;fill:var(--ink)}
 const $=id=>document.getElementById(id), scene=$('scene');
 const MODES=[
   {k:'range',n:'Range',ndl:'#ffffff',acc:'#7cc8ff',band:[40,130],a:22,vmax:260,kw:320,eff:1.14},
-  {k:'tour',n:'Tour',ndl:'#ff7a1a',acc:'#ffd24a',band:[50,180],a:31,vmax:310,kw:460,eff:1},
+  {k:'tour',n:'Tour',ndl:'#ff7a1a',acc:'#ffd24a',band:[50,180],a:31,vmax:260,kw:460,eff:1},
   {k:'performance',n:'Performance',ndl:'#ff2d1f',acc:'#ff4a1f',band:[80,300],a:40,vmax:310,kw:725,boost:772,eff:.72}];
 const LV={power:'Power',nav:'Nav',media:'Media'}, RV={battery:'Battery',trip:'Trip'};
 const SONGS=[['Heroes','David Bowie',367,'heroes'],['Dancing Queen','ABBA',231,'arrival'],['Mamma Mia','ABBA',212,'abba'],['Get Lucky','Daft Punk',369,'ram'],['One More Time','Daft Punk',320,'discovery'],['Instant Crush','Daft Punk',337,'ram'],['Digital Love','Daft Punk',298,'discovery'],['Memory Box','Peter Cat Recording Co.',312,'bismillah'],['Floated By','Peter Cat Recording Co.',305,'bismillah'],['Soulless Friends','Peter Cat Recording Co.',268,'bismillah'],['People Never Change','Peter Cat Recording Co.',241,'bismillah'],['Last Nite','The Strokes',193,'lastnite'],['Reptilia','The Strokes',221,'roomonfire']];
@@ -232,7 +232,7 @@ const ROUTE_KM=16.4, ROAD='M60 150 C90 140 110 175 140 170 C165 166 160 140 185 
 const saved=window.claude?.hot?.data||{};
 const S={m:1,left:'power',right:'battery',unit:'kmh',song:3,...saved};if(!(S.m>=0&&S.m<3))S.m=1;if(!LV[S.left])S.left='power';if(!RV[S.right])S.right='battery';
 let v=0,tgt=80,nextT=0,pow=0,soc=78,lap=0,laps=3,best=102.84,routeD=0,playing=true,pos=74,trip=128.4,odo=2418,driven=6120,holding=false,cons=17,tyre=[86,87,84,85],press=[2.3,2.3,2.2,2.2];
-let batT=33,wvA=1,vinylA=0,strobeK=0,steer=0,steerV=0,gx=0,gy=0,trail=[],peak=0,env=Array(16).fill(0);
+let limT=0,batT=33,wvA=1,vinylA=0,strobeK=0,steer=0,steerV=0,gx=0,gy=0,trail=[],peak=0,env=Array(16).fill(0);
 const perf=()=>S.m==2, US=()=>S.unit=='mph';
 const D=km=>US()?km*.621371:km, DU=()=>US()?'mi':'km', T=c=>US()?c*9/5+32:c, TU=()=>US()?'°F':'°C', PR=b=>US()?(b*14.5038).toFixed(0):b.toFixed(1), PU=()=>US()?'psi':'bar';
 const EFF=c=>US()?(62.137/c):c, EU=()=>US()?'mi/kWh':'kWh/100 km';
@@ -300,7 +300,7 @@ function centerHTML(){
       needleWatch('cN')+digits('cV','###',36,Y.pri,'font-weight="700"')+L(Y.unit,u)+L(Y.foot,'Performance','style="fill:var(--acc)"')+glass];
   }
   return[housing()+wedge+scale('cS',0,max,[{step:maj,r1:80,r2:90,w:2.2},{step:kmh?10:5,r1:84.5,r2:90,w:1.2,o:.8},{step:kmh?2:1,r1:87.5,r2:90,w:.6,o:.6}],{step:lab,r:66,f:x=>x})+hub,
-    needleWatch('cN')+digits('cV','###',36,Y.pri)+L(Y.unit,u)+L(Y.foot,MODES[S.m].n,'style="fill:var(--acc)"')+glass];
+    needleWatch('cN')+digits('cV','###',36,Y.pri)+L(Y.unit,u)+L(Y.foot,MODES[S.m].n,'id="cMd" style="fill:var(--acc);transition:fill .3s"')+glass];
 }
 function leftHTML(){
   if(perf()) return[housing()+arcTrack+wedge,
@@ -450,7 +450,8 @@ function frame(now){
 
   const kmh=S.unit=='kmh',sp=kmh?v:v*.621371,max=kmh?340:210,spR=Math.round(sp);
   /* centre */
-  {const a=ang(sp,0,max);q('cN')?.setAttribute('transform',`rotate(${a.toFixed(2)})`);q('cSP')?.setAttribute('d',sector(100,-135,a));setD('cV',spR);litN('cS',sp,'var(--acc)');{const k=q('cKt');if(k){const kw=Math.round(pow/100*(holding&&m.boost?m.boost:m.kw));k.textContent=kw<0?`Regen ${-kw} kW`:`${kw} kW`}
+  {const lim=!perf()&&holding&&v>=m.vmax-1;limT=lim?2.5:Math.max(0,limT-dt);const md=q('cMd');if(md){const tx=limT>0?`Limited to ${kmh?m.vmax+' km/h':Math.round(m.vmax*.621371)+' mph'}`:m.n;if(md.textContent!==tx){md.textContent=tx;md.style.fill=limT>0?'var(--amber)':'var(--acc)'}}}
+  {const a=ang(sp,0,max);q('cN')?.setAttribute('transform',`rotate(${a.toFixed(2)})`);q('cSP')?.setAttribute('d',sector(100,-135,a));setD('cV',spR);litN('cS',sp,'var(--acc)');if(perf()){
       /* past the redline the face flashes red and white, about 6 times a second */
       strobeK+=((v>=280?1:0)-strobeK)*Math.min(1,dt*5);const f=strobeK*(.5-.5*Math.cos(tick*Math.PI*2*3));
       const w=q('cFlW');if(w)w.setAttribute('opacity',(f*.92).toFixed(3));
