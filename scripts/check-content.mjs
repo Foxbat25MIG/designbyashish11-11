@@ -36,7 +36,7 @@ function existsExact(rel) {
 
 function checkFile(p, where) {
   if (!p || /^([a-z][a-z0-9+.-]*:)?\/\//i.test(p)) return;
-  if (!existsExact(p.replace(/^\/+/, ""))) missing.set(p, where);
+  if (!existsExact(p.split(/[?#]/)[0].replace(/^\/+/, ""))) missing.set(p, where);
 }
 
 const site = load("site.json");

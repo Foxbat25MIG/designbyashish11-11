@@ -175,10 +175,20 @@ function placeEmbed(fig, m, title) {
   f.allow = "fullscreen";
   f.src = src + (src.includes("?") ? "&" : "?") + "embed=1";
   box.appendChild(f);
-  fig.appendChild(bar);
-  fig.appendChild(box);
+  // one card holds the bar, the live frame and its controls, so they read as one piece
+  const card = document.createElement("div");
+  card.className = "emb-card";
+  card.appendChild(bar);
+  card.appendChild(box);
+  fig.appendChild(card);
   const send = (msg) => { try { f.contentWindow.postMessage(msg, "*"); } catch (e) { /* not ready */ } };
-  f.addEventListener("load", () => { box.classList.add("ready"); send({ dbaHello: 1 }); });
+  // say hello until the page answers with its state (covers a slow or cached load), then hide "Loading"
+  let answered = false, tries = 0;
+  const hello = () => { if (answered || tries++ > 40) return; send({ dbaHello: 1 }); setTimeout(hello, 500); };
+  f.addEventListener("load", () => { box.classList.add("ready"); hello(); });
+  window.addEventListener("message", (e) => {
+    if (e.source === f.contentWindow && e.data && e.data.dbaState) { answered = true; box.classList.add("ready"); }
+  });
   if (!(m.controls || []).length && !m.hold) return;
   const ctl = document.createElement("div");
   ctl.className = "emb-ctl";
@@ -188,7 +198,7 @@ function placeEmbed(fig, m, title) {
       c.options.map((o) => '<button type="button" class="pill" data-v="' + esc(String(o.value)) + '">' + esc(o.label) + "</button>").join("") +
       "</div></div>").join("") +
     (m.hold ? '<button type="button" class="pill emb-hold">' + esc(m.hold) + "</button>" : "");
-  fig.appendChild(ctl);
+  card.appendChild(ctl);
   ctl.addEventListener("click", (e) => {
     const b = e.target.closest(".emb-grp button");
     if (b && !b.disabled) send({ dbaCtl: { key: b.closest(".emb-grp").dataset.key, value: b.dataset.v } });
