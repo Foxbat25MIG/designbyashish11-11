@@ -19,6 +19,11 @@
 .shot{width:min(100%,1120px)}
 .shot .media{aspect-ratio:16/9}
 .shot.is-image .media{aspect-ratio:auto;min-height:200px}
+.shot.is-embed .media{aspect-ratio:auto;background:none}
+.shot .media.embed iframe{display:block;width:100%;border:0;background:#000}
+.shot-text{max-width:42em;margin:-4px 0 14px;color:var(--muted,#8c8c8c)}
+.shot-text p{margin:0}
+.shot-pills{margin:0 0 18px}
 .shot h3{font-weight:400;font-size:clamp(18px,1.8vw,26px);letter-spacing:-.01em;margin:0 0 14px}
 .pax-v{width:min(100%,1120px);margin:28px auto 0;text-align:left}
 .pax-v .media{aspect-ratio:16/9}

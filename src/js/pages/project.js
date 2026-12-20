@@ -65,17 +65,32 @@ export function renderProject(site, data) {
   else if (p.intro_image) placeMedia(paxV, p.intro_image, "image", p.intro_title);
   else if (paxV) paxV.remove();
 
-  (p.media || []).forEach((m) => {
+  (p.media || []).forEach((m, i) => {
     const t = kindOf(m);
     const heading = m.heading || m.caption;
     const fig = document.createElement("figure");
-    fig.className = "shot" + (t === "image" ? " is-image" : "");
+    fig.className = "shot" + (t === "image" ? " is-image" : "") + (t === "embed" ? " is-embed" : "");
     if (heading) {
       const h = document.createElement("h3");
       h.textContent = heading;
       fig.appendChild(h);
     }
-    placeMedia(fig, m.src, t, heading);
+    if (m.text) {
+      const d = document.createElement("div");
+      d.className = "shot-text";
+      d.innerHTML = md(m.text);
+      fig.appendChild(d);
+    }
+    if (m.study) {
+      const key = "m" + i;
+      const pills = document.createElement("div");
+      pills.className = "pills p-pills shot-pills";
+      pills.innerHTML = '<a class="pill" href="' + esc(url(m.study.src)) + '" data-drawer="' + key + '">' + esc(m.study.label || "UX/UI Study") + "</a>";
+      fig.appendChild(pills);
+      initStudyDrawer(m.study, key);
+    }
+    if (t === "embed") placeEmbed(fig, m, heading);
+    else placeMedia(fig, m.src, t, heading);
     $("#shots").appendChild(fig);
   });
 
@@ -98,11 +113,11 @@ export function renderProject(site, data) {
 
 /* Optional case study ("study" in projects.json): the pill opens it in a side window that slides in
    over the page, like scrolling a PDF inside the page (same pattern as the Steam page). */
-function initStudyDrawer(study) {
+function initStudyDrawer(study, key = "") {
   const src = url(study.src);
   const d = document.createElement("div");
   d.className = "drawer";
-  d.id = "drawer";
+  d.id = "drawer" + key;
   d.hidden = true;
   d.innerHTML =
     '<div class="dr-scrim" data-close></div>' +
@@ -135,9 +150,27 @@ function initStudyDrawer(study) {
   // Capture phase, so this runs before the page-transition handler (curtain.js skips handled clicks).
   document.addEventListener("click", (e) => {
     const a = e.target.closest && e.target.closest("[data-drawer]");
-    if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.button) { e.preventDefault(); open(); }
-    if (e.target.closest && e.target.closest("[data-close]")) close();
+    if (a && (a.dataset.drawer || "") === key && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.button) { e.preventDefault(); open(); }
+    if (!d.hidden && e.target.closest && e.target.closest("[data-close]") && d.contains(e.target)) close();
   }, true);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !d.hidden) close(); });
   f.addEventListener("load", () => { const l = d.querySelector(".dr-load"); if (l) l.style.display = "none"; });
+}
+
+/* A live page shown in the project, e.g. an interactive prototype ("type": "embed" in projects.json).
+   The embedded page reports its own height with postMessage({dbaEmbedH}) so nothing inside it is cropped or scrolls. */
+function placeEmbed(fig, m, title) {
+  const box = document.createElement("div");
+  box.className = "media embed";
+  const f = document.createElement("iframe");
+  f.title = title || "Interactive prototype";
+  f.loading = "lazy";
+  f.allow = "fullscreen";
+  f.style.height = m.height || "min(90vh, 62vw)";
+  f.src = url(m.src) + (m.src.includes("?") ? "&" : "?") + "embed=1";
+  box.appendChild(f);
+  fig.appendChild(box);
+  window.addEventListener("message", (e) => {
+    if (e.source === f.contentWindow && e.data && typeof e.data.dbaEmbedH === "number") f.style.height = Math.max(200, e.data.dbaEmbedH) + "px";
+  });
 }
