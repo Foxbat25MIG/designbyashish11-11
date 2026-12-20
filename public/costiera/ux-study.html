@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Costiera UX/UI Study | Ashish Kumar</title>
+<meta name="description" content="UX/UI study for Costiera, an interactive night instrument cluster inspired by the Ferrari Luce, by Ashish Kumar.">
+<link rel="canonical" href="https://designbyashish.com/costiera/ux-study.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Space+Mono&display=swap" rel="stylesheet">
+<script>
+(function(){var q=new URLSearchParams(location.search),r=document.documentElement,emb=q.has('embed');
+if(!emb){try{emb=window.self!==window.top}catch(e){emb=true}}
+if(emb)r.classList.add('embed');
+var t=q.get('theme');if(!t){try{t=localStorage.getItem('theme')}catch(e){}}
+if(t==='light')r.dataset.theme='light';
+window.addEventListener('message',function(e){if(e.data&&e.data.dbaTheme){if(e.data.dbaTheme==='light')r.dataset.theme='light';else delete r.dataset.theme}});})();
+</script>
+<style>
+:root{--bg:#000;--bg2:#0b0b0b;--fg:#ececec;--muted:#8c8c8c;--line:#2a2a2a;--pill:#101010;--pad:clamp(16px,3.4vw,48px);--font:"Space Grotesk Variable","Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Space Mono",ui-monospace,monospace}
+:root[data-theme=light]{--bg:#f2f1ee;--bg2:#e8e7e3;--fg:#0c0c0c;--muted:#6b6b6b;--line:#cfcdc8;--pill:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+::selection{background:transparent;color:#1522ff}
+html{background:var(--bg)}
+body{background:var(--bg2);color:var(--fg);font-family:var(--font);line-height:1.35;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.topbar{display:grid;grid-template-columns:1fr auto;align-items:start;padding:var(--pad);font-size:12px}
+.crumbs{display:flex;gap:10px;flex-wrap:wrap}.crumbs span{opacity:.5}.crumbs a:hover{opacity:.6}
+.topright{display:flex;gap:16px;align-items:center}
+.theme{opacity:.7;display:flex}.theme:hover{opacity:1}
+.clock{font-variant-numeric:tabular-nums;color:var(--muted)}
+.ms-hero{padding:clamp(48px,8vw,120px) var(--pad) clamp(40px,6vw,80px);display:grid;grid-template-columns:1fr 1fr;column-gap:var(--pad);align-items:end}
+.ms-hero h1{font-weight:400;font-size:clamp(28px,3.3vw,46px);letter-spacing:-.02em}
+.ms-hero p{font-size:14px;line-height:1.5;max-width:34em;color:var(--muted)}
+.pill{display:inline-block;padding:.5em 1em;border:1px solid var(--line);border-radius:6px;font-size:12px;background:var(--pill);transition:background .2s,color .2s}
+.pill:hover{background:var(--fg);color:var(--bg)}
+.ms-foot{display:flex;justify-content:space-between;font-size:12px;padding:0 var(--pad) clamp(60px,8vw,120px)}
+.ms-foot a:hover{opacity:.6}
+.embed .topbar,.embed .ms-hero,.embed .ms-foot{display:none}
+.embed .ms{padding-top:clamp(32px,5vw,64px)}
+@media(max-width:760px){.ms-hero{grid-template-columns:1fr;row-gap:16px}}
+</style>
+</head>
+<body class="project">
+<header class="topbar">
+  <nav class="crumbs"><a href="/">Home</a><span>↳</span><a href="/#works">Works</a><span>↳</span><a href="/instrument/">Clusters</a><span>↳</span><b>UX/UI Study</b></nav>
+  <div class="topright"><button id="themeBtn" class="theme" aria-label="Toggle light and dark mode"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7 1a6 6 0 0 0 0 12z" fill="currentColor"/></svg></button><time id="clock" class="clock"></time></div>
+</header>
+<div class="ms-hero">
+  <h1>Costiera · UX/UI Study</h1>
+  <div><p>The thinking behind Costiera, a three-dial driver cluster for an electric grand tourer, driven at night on the Amalfi coast road. Inspired by the Ferrari Luce.</p>
+  <p style="margin-top:16px"><a class="pill" href="/instrument/">← Back to the project</a></p></div>
+</div>
+<main>
+<style>
+.ms{padding:0 var(--pad) clamp(80px,12vw,180px);font-size:14px;line-height:1.5;color:var(--fg)}
+.ms *{box-sizing:border-box}
+.ms-label{display:block;font:400 10px/1 var(--mono,"Space Mono",monospace);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.ms-label b{color:var(--fg);font-weight:400;margin-right:.8em}
+.ms h2{font-weight:400;font-size:clamp(26px,3vw,44px);letter-spacing:-.02em;line-height:1.1;max-width:14em}
+.ms h3{font-weight:400;font-size:clamp(18px,1.8vw,24px);letter-spacing:-.01em;line-height:1.15;margin-bottom:10px}
+.ms p{max-width:36em}.ms p+p{margin-top:1em}
+.ms-muted{color:var(--muted)}
+.ms-intro{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--pad);padding-bottom:clamp(60px,8vw,120px);border-bottom:1px solid var(--line)}
+.ms-blk{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--pad);row-gap:20px;padding:clamp(60px,8vw,120px) 0 0}
+.ms-blk>*{min-width:0}
+.ms-full{grid-column:1/-1;margin-top:clamp(20px,3vw,40px)}
+.ms-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--pad);margin-top:clamp(40px,5vw,64px)}
+.ms-stat{border-top:1px solid var(--line);padding-top:14px}
+.ms-stat strong{display:block;font-weight:500;font-size:clamp(34px,4.4vw,64px);letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.ms-stat span{display:block;font-size:12px;color:var(--muted);margin-top:10px;max-width:18em}
+.ms-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--pad)}
+.ms-card{border:1px solid var(--line);background:var(--pill);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.ms-card h4{font-weight:400;font-size:20px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.ms-card h4 i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.ms-card p{font-size:13px;color:var(--muted)}
+.ms-card dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13px;margin:0}
+.ms-card dt{font:10px/1.8 var(--mono,"Space Mono",monospace);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.ms-card dd{margin:0}
+.ms-tbl{width:100%;border-collapse:collapse;font-size:13px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--pill)}
+.ms-tblw{overflow-x:auto}
+.ms-tbl th{font:10px/1.4 var(--mono,"Space Mono",monospace);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;font-weight:400}
+.ms-tbl th,.ms-tbl td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.ms-tbl tr:last-child td{border-bottom:0}
+.ms-sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:8px;border:1px solid var(--line)}
+.ms-list{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.ms-list li{border-top:1px solid var(--line);padding-top:12px}
+.ms-list b{display:block;font-weight:500;margin-bottom:2px}
+.ms-list em{font:10px/1.6 var(--mono,"Space Mono",monospace);font-style:normal;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.ms-close{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--pad);padding-top:clamp(60px,8vw,120px)}
+.ms-close blockquote{font-size:clamp(22px,2.4vw,34px);letter-spacing:-.02em;line-height:1.2;max-width:18em;margin:0}
+@media(max-width:760px){.ms-intro,.ms-blk,.ms-close{grid-template-columns:1fr;row-gap:16px}.ms-stats{grid-template-columns:repeat(2,1fr)}.ms-cards{grid-template-columns:1fr}}
+</style>
+<section class="ms" id="ux-study">
+
+  <div class="ms-intro">
+    <div><span class="ms-label"><b>01</b>The brief</span><h2>A cluster you read in a glance, at night, on a road with no straight lines</h2></div>
+    <div>
+      <p>Costiera is a driver cluster for an electric grand tourer. It is inspired by the Ferrari Luce: three analogue-style dials, tapered needles and a red-flooded face for performance driving. Those are the reference; the system around them is my own.</p>
+      <p>I set the scene on the Amalfi coast road (SS163) at night, seen through the steering wheel, because it tests the hard parts: constant steering, low light and a driver who can spare the screen a second at most.</p>
+      <p class="ms-muted">A personal design study. Not affiliated with or endorsed by Ferrari.</p>
+    </div>
+  </div>
+  <div class="ms-stats">
+    <div class="ms-stat"><strong>3</strong><span>drive modes, each with its own accent, power and top speed</span></div>
+    <div class="ms-stat"><strong>26</strong><span>screen states checked by script for overlaps and spacing</span></div>
+    <div class="ms-stat"><strong>11</strong><span>units minimum text size, matching Apple's 11 pt floor</span></div>
+    <div class="ms-stat"><strong>0</strong><span>elements that move when you switch km/h and mph</span></div>
+  </div>
+
+  <div class="ms-blk">
+    <div><span class="ms-label"><b>02</b>Principles</span><h2>Seven rules, and anything that breaks one is a bug</h2></div>
+    <ul class="ms-list">
+      <li><b>Glance first</b>Each dial has one primary value, set largest and brightest. Everything else is quieter.</li>
+      <li><b>Nothing moves unless the value moves</b>Digits sit in fixed-width slots, so numbers and labels never shift as values or units change.</li>
+      <li><b>One template, one grid</b>Every dial uses the same five text positions, so information sits in the same place across Power, Battery and Trip.</li>
+      <li><b>Contained content</b>Text and icons stay inside each dial's safe circle and never touch the bezel.</li>
+      <li><b>Colour means something</b>The mode colour marks the live value. Green, amber and red only mark states, always with a word beside them.</li>
+      <li><b>Nothing covers the screen</b>The steering wheel is checked at centre and at full lock both ways; it never sits over a readout.</li>
+      <li><b>Motion explains a change</b>Transitions show what replaced what; background motion never costs legibility.</li>
+    </ul>
+  </div>
+
+  <div class="ms-blk">
+    <div><span class="ms-label"><b>03</b>Drive modes</span><h2>Calm for distance, focused for touring, loud only when asked</h2></div>
+    <div><p>The power and top-speed figures follow the real Ferrari Luce, so the needle behaves like the car would. Switching modes changes only colour and content: the layout never moves.</p></div>
+    <div class="ms-full ms-cards">
+      <div class="ms-card"><h4><i style="background:#7cc8ff"></i>Range</h4><p>Blue, white needle. Power and battery first, with the trip average ready for long distances.</p><dl><dt>Power</dt><dd>320 kW</dd><dt>Top speed</dt><dd>260 km/h</dd></dl></div>
+      <div class="ms-card"><h4><i style="background:#ffd24a"></i>Tour</h4><p>Ferrari yellow, orange needle. The everyday mode, with navigation or media on the left dial.</p><dl><dt>Power</dt><dd>460 kW</dd><dt>Top speed</dt><dd>310 km/h</dd></dl></div>
+      <div class="ms-card"><h4><i style="background:#ff4a1f"></i>Performance</h4><p>A red-flooded speedometer, lap timer, G-meter and tyre temperatures. The bottom row swaps trip and odometer for battery temperature, boost and torque split.</p><dl><dt>Power</dt><dd>725 kW, 772 kW boost</dd><dt>Top speed</dt><dd>310 km/h</dd></dl></div>
+    </div>
+  </div>
+
+  <div class="ms-blk">
+    <div><span class="ms-label"><b>04</b>Dial anatomy and type</span><h2>Five text positions and five type roles cover every dial</h2></div>
+    <div><p>Each dial is 200 units across and renders at roughly 1 unit = 1 pt on a laptop, so Apple's 11 pt minimum becomes 11 units. Saira has light strokes, so sizes sit above Apple's minimums, never on them.</p><p>Numbers use Saira Condensed in fixed-width slots; units always sit outside the number.</p></div>
+    <div class="ms-full ms-tblw"><table class="ms-tbl">
+      <tr><th>Role</th><th>Size</th><th>Weight</th><th>Used for</th></tr>
+      <tr><td>Display</td><td>36 centre, 32 side</td><td>500</td><td>The one primary value per dial</td></tr>
+      <tr><td>Title</td><td>26</td><td>500</td><td>Lap time</td></tr>
+      <tr><td>Value</td><td>15 (scale numerals 14)</td><td>500</td><td>Secondary numbers: range, distance, G values</td></tr>
+      <tr><td>Label</td><td>12</td><td>400</td><td>Units, names, dial footers</td></tr>
+      <tr><td>Caption</td><td>11, the minimum</td><td>500</td><td>Tertiary detail only, never a primary fact</td></tr>
+    </table></div>
+  </div>
+
+  <div class="ms-blk">
+    <div><span class="ms-label"><b>05</b>Colour</span><h2>Each mode swaps two tokens; everything else stays put</h2></div>
+    <div><p>Following Apple's CarPlay guidance on night brightness and sunlight wash-out: no large bright fills behind text at night, background light kept low in the calm modes, and no information carried by a low-contrast colour alone.</p></div>
+    <div class="ms-full ms-tblw"><table class="ms-tbl">
+      <tr><th>Token</th><th>Range</th><th>Tour</th><th>Performance</th></tr>
+      <tr><td>Accent: lit scale, live value, light-tubes</td><td><span class="ms-sw" style="background:#7cc8ff"></span>#7CC8FF</td><td><span class="ms-sw" style="background:#ffd24a"></span>#FFD24A</td><td><span class="ms-sw" style="background:#ff4a1f"></span>#FF4A1F</td></tr>
+      <tr><td>Needle colour</td><td><span class="ms-sw" style="background:#fff"></span>#FFFFFF</td><td><span class="ms-sw" style="background:#ff7a1a"></span>#FF7A1A</td><td><span class="ms-sw" style="background:#ff2d1f"></span>#FF2D1F</td></tr>
+      <tr><td>Ink · Secondary · Inactive</td><td colspan="3"><span class="ms-sw" style="background:#f2f0ea"></span>#F2F0EA, 19:1 &nbsp; <span class="ms-sw" style="background:#8e8c86"></span>#8E8C86, 6:1 &nbsp; <span class="ms-sw" style="background:#4a4946"></span>#4A4946, unlit icons only</td></tr>
+    </table></div>
+  </div>
+
+  <div class="ms-blk">
+    <div><span class="ms-label"><b>06</b>Needles, scales and depth</span><h2>A stopwatch needle you find before you read anything else</h2></div>
+    <ul class="ms-list">
+      <li><b>Speedometer needle</b>A long silver bar with a bright centre stripe, a root in the mode colour, a chrome collar and a deep shadow, after a classic stopwatch.</li>
+      <li><b>Measured numerals</b>Each numeral is placed from its real glyph size, so wide ones like 240 or 320 keep a clear gap from the ticks and the centre circle.</li>
+      <li><b>Lit scale</b>Ticks light up to the needle; a numeral lights whole, never cut through.</li>
+      <li><b>Redline</b>In Performance, from 280 km/h a white layer breathes over the red face on a smooth curve: urgent, never jarring.</li>
+      <li><b>Depth</b>Each dial is a lit object: a bevelled ring, a recessed face, a raised hub, a glass reflection and a soft shadow on the screen.</li>
+    </ul>
+  </div>
+
+  <div class="ms-blk">
+    <div><span class="ms-label"><b>07</b>Motion</span><h2>Slow where it's ambient, quick where it confirms</h2></div>
+    <div class="ms-tblw"><table class="ms-tbl">
+      <tr><th>Motion</th><th>Spec</th></tr>
+      <tr><td>Dial or mode change</td><td>New content fades and scales in over 550 ms; old content leaves in 400 ms, so exits are faster than entries</td></tr>
+      <tr><td>Steering wheel</td><td>A critically damped spring that looks ahead along the road, easing into each bend</td></tr>
+      <tr><td>Light-tubes</td><td>Fourteen endless arcs spaced in one-point perspective, swinging from top right to top left over about two minutes, the same in every mode</td></tr>
+      <tr><td>Performance pulse</td><td>Light runs down the tubes faster and brighter with power, fading in and out off-screen</td></tr>
+    </table></div>
+  </div>
+
+  <div class="ms-blk">
+    <div><span class="ms-label"><b>08</b>Measured, not eyeballed</span><h2>A script checks every screen before it ships</h2></div>
+    <div><p>Spacing was first set by eye, and it showed: numbers touching ticks, labels crossing the centre circle. So I wrote a check that measures the real outline of every piece of text across all modes, dials and units, and fixed the system until it passed.</p></div>
+    <ul class="ms-full ms-list" style="grid-template-columns:repeat(2,1fr);column-gap:var(--pad)">
+      <li><b>3 units between any two texts</b><em>Clarity</em></li>
+      <li><b>5 units between a numeral and any tick</b><em>Legibility</em></li>
+      <li><b>Centre text stays inside the hub, which no text crosses</b><em>Containment</em></li>
+      <li><b>Nothing past 86 units from the centre</b><em>Safe circle</em></li>
+    </ul>
+  </div>
+
+  <div class="ms-blk">
+    <div><span class="ms-label"><b>09</b>Apple's HIG, honestly</span><h2>What comes from Apple, and what is my own call</h2></div>
+    <div><p>Apple has no guidance for a car's own instrument cluster (its car guidance covers CarPlay apps), so I took HIG rules where they exist and made cluster-specific decisions on top of them.</p></div>
+    <div class="ms-full ms-tblw"><table class="ms-tbl">
+      <tr><th>Rule</th><th>Source</th></tr>
+      <tr><td>Minimum text 11 units; larger for a light custom font</td><td>HIG, Typography</td></tr>
+      <tr><td>Contrast 4.5:1 for text, 3:1 for icons and needles</td><td>HIG, Accessibility</td></tr>
+      <tr><td>Controls at least 44 × 44 pt</td><td>HIG, Accessibility</td></tr>
+      <tr><td>Glance first; night brightness and sunlight wash-out</td><td>HIG, CarPlay</td></tr>
+      <tr><td>Motion explains change; reduced motion respected</td><td>HIG, Motion</td></tr>
+      <tr><td>Dial grid, five text positions, hub rule, fixed-slot digits</td><td>My design decision</td></tr>
+      <tr><td>Analogue dials, tapered needle, red performance face</td><td>Inspired by the Ferrari Luce</td></tr>
+    </table></div>
+  </div>
+
+  <div class="ms-close">
+    <div><span class="ms-label"><b>10</b>Takeaway</span></div>
+    <div>
+      <blockquote>Beautiful dials are the easy part. The work is in making sure nothing ever moves, overlaps or shouts when it shouldn't.</blockquote>
+      <p class="ms-muted" style="margin-top:20px">Writing the rules down, and then measuring against them, did more for this cluster than any single visual idea.</p>
+    </div>
+  </div>
+</section>
+</main>
+<div class="ms-foot"><a href="/instrument/">← BACK TO CLUSTERS</a><a href="#ux-study">BACK TO TOP ↑</a></div>
+<script>
+{
+const r=document.documentElement;
+document.getElementById('themeBtn').addEventListener('click',()=>{const l=r.dataset.theme!=='light';if(l)r.dataset.theme='light';else delete r.dataset.theme;try{localStorage.setItem('theme',l?'light':'dark')}catch(e){}});
+const c=document.getElementById('clock');const t=()=>{c.textContent=new Date().toLocaleTimeString('en-GB')};t();setInterval(t,1000);
+}
+</script>
+</body>
+</html>

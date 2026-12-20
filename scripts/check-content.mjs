@@ -66,7 +66,7 @@ if (data) {
     checkFile(p.intro_video, label + " intro_video");
     checkFile(p.intro_image, label + " intro_image");
     if (p.study) checkFile(p.study.src, label + " study");
-    (p.media || []).forEach((m) => checkFile(m.src, label + " media"));
+    (p.media || []).forEach((m) => { checkFile(m.src, label + " media"); if (m.study) checkFile(m.study.src, label + " media study"); });
   });
 }
 
